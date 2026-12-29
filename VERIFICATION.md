@@ -1,6 +1,8 @@
-# TransferRelay 1.0.0 verification
+# TransferRelay 1.0.1 verification
 
-Version 1.0.0 retains the 0.3.0 transfer logic. Browser and large-file measurements below were taken on 0.3.0. The release build reruns the console regression suite and checks archive integrity.
+Version 1.0.1 retains the 0.3.0 transfer logic. Browser and large-file measurements below were taken on 0.3.0. The release build reruns the console regression suite and checks archive integrity.
+
+The 1.0.1 distribution bundles the executable and places guides and notices in Documentation. The release script checks the extracted layout. A Windows launch smoke test is included in CI. Native launch still requires a Windows run.
 
 Linux test environment with .NET 10.0.100 and headless Chromium. Windows x64 is cross-published with .NET and ASP.NET Core 10.0.16.
 

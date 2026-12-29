@@ -1,16 +1,18 @@
-# TransferRelay 1.0.0
+# TransferRelay 1.0.1
 
 **Scan. Send. Resume.**
 
 Transfer original file bytes from your phone's browser to a Windows PC over a trusted local network. Scan the QR code, select files and keep the page open. The PC verifies each file with SHA-256 before the next one starts. No account, cloud service or phone app is required.
 
-[Download for Windows x64](https://github.com/Aronno01/TransferRelay/releases/download/v1.0.0/TransferRelay-1.0.0-win-x64.zip) · [Release and checksums](https://github.com/Aronno01/TransferRelay/releases/tag/v1.0.0) · [Test results](VERIFICATION.md)
+[Download for Windows x64](https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/TransferRelay-1.0.1-win-x64.zip) · [Release and checksums](https://github.com/Aronno01/TransferRelay/releases/tag/v1.0.1) · [Test results](VERIFICATION.md)
 
 > Use only on trusted networks. HTTP traffic is unencrypted. The executable is unsigned.
 
 ## Getting started
 
-Extract the entire Windows x64 ZIP to a new folder. Launch TransferRelay.exe. The portable build includes .NET. It is unsigned. Verify the ZIP checksum and source before use. Keep Windows security protections enabled.
+Right-click the ZIP, select **Extract All** and choose a new folder. Double-click **TransferRelay.exe**. If Windows hides extensions, look for **TransferRelay** with type **Application**. The only other item is the Documentation folder.
+
+The portable app includes .NET. At launch the runtime unpacks native libraries into the current user’s temporary directory. No installation is needed. Verify the ZIP checksum and keep Windows security protections enabled. When upgrading, extract into an empty folder so older DLLs stay out of view.
 
 1. Choose a local receiving folder. In Settings choose the PC address on your phone's Wi-Fi. Use Advanced for a manual address or port. Save. Preferences live under LocalAppData/TransferRelay.
 2. Confirm a trusted network and start receiving. If prompted by Windows Defender Firewall, allow only Private networks. For tighter access restrict inbound TCP to this executable, selected port and local subnet in Advanced Firewall. Avoid public or isolated guest Wi-Fi.
@@ -29,7 +31,7 @@ Read PROTOCOL.md before use. HTTP is unencrypted. Use an exclusive folder outsid
 
 ## Build and test
 
-With .NET SDK 10 (tested SDK 10.0.100), run dotnet run --project Tests. From a clean Linux checkout with zip, unzip and sha256sum run bash release.sh. Outputs are in dist/1.0.0/. Windows users can use the publish command from the workflow. Use a clean output directory for each release. Desktop uses Avalonia and QRCoder. Core owns storage, Server owns Kestrel and embedded web assets. Tests is a console harness.
+With .NET SDK 10 (tested SDK 10.0.100), run dotnet run --project Tests. From a clean Linux checkout with zip, unzip and sha256sum run bash release.sh. Outputs are in dist/1.0.1/. Windows users can use the publish command from the workflow. Use a clean output directory for each release. Desktop uses Avalonia and QRCoder. Core owns storage, Server owns Kestrel and embedded web assets. Tests is a console harness.
 
 For a headless screenshot run dotnet run --project Desktop -p:Preview=true (changes restore graph, restore release before committing). For browser integration run dotnet build Tests then python Tests/browser.py with Python 3.11+, Playwright, /usr/bin/chromium and an isolated private IPv4 adapter. This binds TCP 18787 temporarily. The script measures resume elapsed time including hashing. Run python Tests/benchmark.py after a Release build to collect CPU and peak RSS. Real Wi-Fi benchmarks are still required.
 

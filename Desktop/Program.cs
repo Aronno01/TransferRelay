@@ -125,7 +125,7 @@ class Shell:Window{
  home=Stack(18,T("Transfers",28,true),Box(Split(panel,controls,"Auto,*")),destination,T("Incoming files",17,true),list);
  var advanced=Stack(8,T("Manual override",14,true),address,T("Port",14,true),port);advanced.IsVisible=false;
  var expand=B("Advanced network settings",()=>{advanced.IsVisible=!advanced.IsVisible;Fade(advanced,260);return Task.CompletedTask;});
- settings=Stack(16,T("Settings",28,true),Box(Stack(12,T("Local network",17,true),T("Choose the private IPv4 address on the same Wi-Fi as your phone."),adapters,expand,advanced,reduce,B("Save and return",Save,true))),T("TransferRelay 1.0.0   ·   No telemetry   ·   Stop receiving to revoke pairing links."));
+ settings=Stack(16,T("Settings",28,true),Box(Stack(12,T("Local network",17,true),T("Choose the private IPv4 address on the same Wi-Fi as your phone."),adapters,expand,advanced,reduce,B("Save and return",Save,true))),T("TransferRelay 1.0.1   ·   No telemetry   ·   Stop receiving to revoke pairing links."));
  var layout=new DockPanel{Margin=new Thickness(40,24)};
  message.IsVisible=false;message.PropertyChanged+=(_,e)=>{if(e.Property==TextBlock.TextProperty)message.IsVisible=!string.IsNullOrEmpty(message.Text);};
  var top=Stack(12,nav,message);top.Margin=new Thickness(0,0,18,18);DockPanel.SetDock(top,Dock.Top);layout.Children.Add(top);layout.Children.Add(new ScrollViewer{Content=body});

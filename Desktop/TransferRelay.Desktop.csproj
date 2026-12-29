@@ -1,6 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup Condition="'$(Preview)' == 'true'"><DefineConstants>PREVIEW</DefineConstants></PropertyGroup>
 <PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>TransferRelay</AssemblyName><ApplicationIcon>../brand/icon.ico</ApplicationIcon></PropertyGroup>
+<PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(Configuration)' == 'Release'">
+  <PublishSingleFile>true</PublishSingleFile>
+  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  <PublishTrimmed>false</PublishTrimmed>
+  <DebugType>None</DebugType>
+</PropertyGroup>
 <ItemGroup>
 <ProjectReference Include="../Server/TransferRelay.Server.csproj"/>
 <PackageReference Include="Avalonia.Desktop" Version="11.3.9"/>

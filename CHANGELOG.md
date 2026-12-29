@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — Simpler Windows download
+
+Bundle the runtime and application libraries in TransferRelay.exe. Group guides and licenses under Documentation. Reject packages with extra top-level files. File transfer behavior is unchanged.
+
 ## 1.0.0 — First packaged GitHub release
 
 Promotes the 0.3.0 transfer engine and interface to version 1.0.0. Includes the self-contained Windows x64 ZIP, source archive and SHA-256 checksums. No changes to file transfer behavior.
