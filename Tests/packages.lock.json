@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "transferrelay.core": {
+        "type": "Project"
+      },
+      "transferrelay.server": {
+        "type": "Project",
+        "dependencies": {
+          "TransferRelay.Core": "[0.1.0, )"
+        }
+      }
+    }
+  }
+}

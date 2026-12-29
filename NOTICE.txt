@@ -1,0 +1,30 @@
+Third-party software inventory. Original projects retain their respective rights.
+.NET 10.0.16 and ASP.NET Core, Microsoft and contributors, MIT. See bundled runtime notices.
+DM Sans (static instance), OFL.txt. js-sha256 0.11.1, SHA-LICENSE.txt.
+
+Avalonia.Angle.Windows.Natives/2.1.25547.20250602 LICENSE Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/
+Avalonia.BuildServices/11.3.2 MIT Copyright 2023-2025 © The AvaloniaUI Project https://avaloniaui.net/
+Avalonia.Desktop/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+Avalonia.FreeDesktop/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+Avalonia.Native/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+Avalonia.Remote.Protocol/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+Avalonia.Skia/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+Avalonia.Themes.Fluent/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+Avalonia.Win32/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+Avalonia.X11/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+Avalonia/11.3.9 MIT Copyright 2013-2025 © The AvaloniaUI Project https://avaloniaui.net/?utm_source=nuget&utm_medium=referral&utm_content=project_homepage_link
+HarfBuzzSharp.NativeAssets.Linux/8.3.1.1 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+HarfBuzzSharp.NativeAssets.Win32/8.3.1.1 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+HarfBuzzSharp.NativeAssets.macOS/8.3.1.1 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+HarfBuzzSharp/8.3.1.1 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+MicroCom.Runtime/0.11.0 MIT Copyright 2021 © Nikita Tsukanov 
+Microsoft.Win32.SystemEvents/6.0.0 MIT © Microsoft Corporation. All rights reserved. https://dot.net/
+QRCoder/1.7.0 MIT Copyright © 2013-2025 Raffael Herrmann. Copyright © 2024-2025 Shane Krueger. All rights reserved. 
+SkiaSharp.NativeAssets.Linux/2.88.9 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+SkiaSharp.NativeAssets.WebAssembly/2.88.9 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+SkiaSharp.NativeAssets.Win32/2.88.9 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+SkiaSharp.NativeAssets.macOS/2.88.9 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+SkiaSharp/2.88.9 MIT © Microsoft Corporation. All rights reserved. https://go.microsoft.com/fwlink/?linkid=868515
+System.Drawing.Common/6.0.0 MIT © Microsoft Corporation. All rights reserved. https://dot.net/
+Tmds.DBus.Protocol/0.21.3 MIT Tom Deseyn 

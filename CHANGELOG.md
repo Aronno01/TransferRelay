@@ -1,0 +1,25 @@
+# Changelog
+
+## 1.0.0 — First packaged GitHub release
+
+Promotes the 0.3.0 transfer engine and interface to version 1.0.0. Includes the self-contained Windows x64 ZIP, source archive and SHA-256 checksums. No changes to file transfer behavior.
+
+## 0.3.0 — Sequential transfers
+
+* Removed the 50 GiB policy limit. Check available space, remaining bytes and FAT32 compatibility. Support sparse zero extents on Linux.
+* Use a short random suffix in crowded folders after ordinary numbered copies. Keep the extension and never overwrite an existing file.
+* Removed the 100-file picker limit. Show eight preview rows per page and only the active file during transfer. Reuse bounded receiver history independently of batch size.
+* Advance only after the current file is verified. Release completed file references and update aggregate progress without scanning the queue.
+* Added large HTTP integration and browser selection, ordering and byte comparison tests.
+
+## 0.2.0 — Stability preview
+
+* Reuse receipt slots without deleting final files. Preserve historical verification, isolate damaged manifests and distinguish bad checksums from stalled connections.
+* Refresh network choices on address changes and prefer Wi-Fi on first launch. Stop if the selected address disappears.
+* Update changed cards only, sleep the progress timer when idle and reuse chunk buffers.
+* Reject oversized selections as a whole, reset Retry and simplify verified completion with Send more files.
+* Add receiver and browser regression tests. No new runtime dependencies.
+
+## 0.1.0
+
+First preview with local pairing, resumable uploads, collision handling and SHA-256 verification.

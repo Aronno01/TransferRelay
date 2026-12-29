@@ -1,0 +1,42 @@
+# TransferRelay 1.0.0 verification
+
+Version 1.0.0 retains the 0.3.0 transfer logic. Browser and large-file measurements below were taken on 0.3.0. The release build reruns the console regression suite and checks archive integrity.
+
+Linux test environment with .NET 10.0.100 and headless Chromium. Windows x64 is cross-published with .NET and ASP.NET Core 10.0.16.
+
+## Browser
+
+* Selected 10,000 synthetic file handles in Chromium. Selection handling and layout took 107.7 ms in one run, excluding creation of the input files. Eight preview rows mounted. Checked navigation and removal. This measured selection only.
+* Selected and uploaded 125 distinct random binary files (97 through 221 bytes) in one batch over HTTP. Verified exact start, put, finish ordering and compared each saved file with its source. 33.87 s on a shared VM under concurrent load. See batch.png at 320 CSS pixels wide.
+* Interrupted a 20 MiB + 7 byte upload at its third chunk, restarted Kestrel, rejected the old token, reselected on a fresh page and confirmed the first resumed offset was 8388608. SHA-256 matched independently. Verified single-file layout, subsequent batches and retry after a forced HTTP 409. Missing or incorrect credentials and unexpected Host and Origin rejected.
+
+## Receiver
+
+* Release regression harness passed boundary cases through 134,217,741 bytes, interrupted recovery, duplicate acknowledgement, corrupt records, wrong hashes, receipt rollover, crowded-name fallback and recovery of a long collision name.
+* A .NET client sent 53,691,285,528 bytes over HTTP to Kestrel in 12,802 requests for data. The file contained 12,801 full zero chunks followed by a 24-byte nonzero trailer. The store hashed every chunk and read the whole logical file on verification. The client checked the length and tail. Independent Python hashlib calculation matched the source and receiver SHA-256. Elapsed from initialization through verification was 14 min 0.75 s, excluding source hash preparation. This run used Linux sparse extents and the same host for both processes. It exercised the size and transfer path before the final crowded-name adjustment. It does not measure a 50 GiB phone upload or physically writing that much data on Windows.
+
+### Large HTTP test log
+
+```
+Source 53691285528 2c477250e0bde90d5df0379c500b9fa3ba454256d514252fd5fb88a5920cbbb8
+Committed 4194304 after 00:00:01.2435953
+Committed 4299161600 after 00:01:13.6756705
+Committed 8594128896 after 00:01:51.8104918
+Committed 12889096192 after 00:02:44.2908627
+Committed 17184063488 after 00:03:28.8993409
+Committed 21479030784 after 00:04:36.2800720
+Committed 25773998080 after 00:05:26.5830072
+Committed 30068965376 after 00:05:48.0483586
+Committed 34363932672 after 00:06:14.5254752
+Committed 38658899968 after 00:06:46.2718467
+Committed 42953867264 after 00:07:46.4964828
+Committed 47248834560 after 00:08:47.3044804
+Committed 51543801856 after 00:09:10.2397380
+Committed 53691285504 after 00:09:28.0303726
+Committed 53691285528 after 00:09:28.0384333
+Verified 53691285528 bytes after 00:14:00.7458377 SHA-256 2c477250e0bde90d5df0379c500b9fa3ba454256d514252fd5fb88a5920cbbb8
+```
+
+## Scope
+
+The browser tests used a private address on one machine. Native Windows launch, physical Wi-Fi, device-specific file pickers, Windows drive capacity and FAT32 checks, phone backgrounding, maximum-size and memory limits on individual devices are unverified. Desktop screenshot shows the unchanged desktop layout from the previous preview. No independent security review.

@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TransferRelay</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css">
+<header><img width="38" src="/logo.svg" alt="">TransferRelay</header>
+<main><h1>Send to your PC</h1><p id="peer" role="status">Connecting…</p>
+<input type="file" multiple hidden id="picker"><button disabled id="choose">＋ Select files</button>
+
+<div id="summary" hidden><progress aria-label="Batch progress" id="total" value="0"></progress><p id="info" role="status"></p><button id="send">Send files</button></div>
+<section id="queue"></section>
+<nav hidden id="pager" aria-label="Selected files"><button id="backPage" aria-label="Previous files">‹</button><span id="range"></span><button id="nextPage" aria-label="Next files">›</button></nav>
+<aside><strong>Keep this page open and your screen awake.</strong>
+<p>To resume, scan again and select the same files. Choose originals from Files to avoid Photos conversions.</p>
+Trusted Wi-Fi only · HTTP is unencrypted</aside></main>
+<script src="/hash.js"></script><script src="/send.js"></script></html>

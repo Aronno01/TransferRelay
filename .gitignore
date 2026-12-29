@@ -1,0 +1,4 @@
+bin/
+obj/
+dist/
+.avalonia-build-tasks/

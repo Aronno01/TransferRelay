@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup Condition="'$(Preview)' == 'true'"><DefineConstants>PREVIEW</DefineConstants></PropertyGroup>
+<PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>TransferRelay</AssemblyName><ApplicationIcon>../brand/icon.ico</ApplicationIcon></PropertyGroup>
+<ItemGroup>
+<ProjectReference Include="../Server/TransferRelay.Server.csproj"/>
+<PackageReference Include="Avalonia.Desktop" Version="11.3.9"/>
+<PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9"/>
+<PackageReference Include="QRCoder" Version="1.7.0"/>
+<PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3"/>
+<PackageReference Include="Avalonia.Headless" Version="11.3.9" Condition="'$(Preview)' == 'true'"/>
+<AvaloniaResource Include="Assets/*"/>
+</ItemGroup></Project>

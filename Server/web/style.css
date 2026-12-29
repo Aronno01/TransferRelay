@@ -1,0 +1,21 @@
+@font-face{font-family:DM;src:url(/DM.ttf)}
+:root{--ink:#203b46;--line:#dfdfd7;background:#fffdf9;color:var(--ink);font:16px/1.5 DM,system-ui}
+body{max-width:520px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+header,article{display:flex;align-items:center;gap:10px}
+header{font-size:21px;font-weight:bold;border-bottom:1px solid var(--line);padding-bottom:18px}
+h1{font-size:28px;margin:32px 0 0;letter-spacing:-.8px}
+p{margin:6px 0 18px;color:#506269}
+button{font:inherit;min-height:48px;border-radius:12px;background:var(--ink);color:white;width:100%;border:0;transition:transform .2s,background .2s}
+button:active{transform:scale(.98);transition-duration:.13s}
+button:disabled{opacity:.55}
+article{padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+article div{flex:1;min-width:0;overflow-wrap:anywhere}
+article button{width:48px;background:#f2efe8;color:inherit;font-size:22px}
+small,progress{display:block;color:#506269}
+progress{accent-color:#257664;width:100%;height:12px;margin-top:8px}
+aside{margin-top:32px;padding:20px;border-radius:14px;background:#f3f1eb;font-size:14px}
+.done{color:#136751}
+@media(prefers-reduced-motion:reduce){button,button:active{transition:none;transform:none}}
+#warning:not(:empty){color:#924311;margin-top:14px}button:focus-visible{outline:3px solid #247366;outline-offset:3px}#info.done{font-weight:bold}
+[hidden]{display:none!important}
+nav{display:flex;justify-content:space-between;align-items:center}nav button{width:48px;font-size:24px}#summary{margin-top:14px}#info{margin-bottom:10px}

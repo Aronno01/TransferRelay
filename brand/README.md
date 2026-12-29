@@ -1,0 +1,1 @@
+The studies compare an open relay loop, an R with a folded arrow and paired device frames. The R loses its arrow at small sizes and the device frames crowd the central handoff. The selected loop uses two rounded paths with open counters. Use master.svg on light backgrounds, dark.svg on dark surfaces and mono.svg for single ink.
