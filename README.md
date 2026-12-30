@@ -31,6 +31,25 @@
   <sub><a href="assets/screenshots/receiver-verified.png">Desktop receiver</a> &nbsp; · &nbsp; <a href="assets/screenshots/sender-verified.png">Phone sender</a> &nbsp; · &nbsp; <a href="assets/screenshots/batch.png">Batch transfer</a></sub>
 </p>
 
+**Jump to:** [Quick start](#send-your-first-file) · [Resume](#if-the-connection-drops) · [FAQs](#common-questions) · [Project resources](#project-resources)
+
+## At a glance
+
+| Aspect | Details |
+| --- | --- |
+| **Direction** | Phone browser → Windows x64 PC |
+| **Connection** | Same trusted Wi-Fi; internet access is not required |
+| **Integrity** | Browser-provided bytes are saved without recompression and checked with SHA-256 |
+| **Recovery** | Resume interrupted files from the last saved chunk |
+| **Capacity** | Batches and large files, subject to browser, device and drive limits |
+
+## Before you start
+
+- Use a private, trusted network where the phone and PC can reach each other.
+- Leave enough free space on the PC. Use NTFS or exFAT for files of 4 GiB or larger.
+- Transfers use unencrypted HTTP. Keep the pairing link private and stop receiving when finished.
+- The Windows executable is unsigned. Keep Windows security protections enabled.
+
 ## Send your first file
 
 Connect your phone and PC to the **same trusted Wi-Fi network**. The devices need to reach each other, even when there’s no internet access.
