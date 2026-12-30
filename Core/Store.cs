@@ -80,7 +80,7 @@ public sealed class Store:IDisposable
  void Space(long need)=>Check(need<=drive.AvailableFreeSpace-1048576,"Free up space on the receiving drive, then retry.",507);
  void CheckStorage(long length,long offset){
  if(drive.DriveFormat.Equals("FAT32",StringComparison.OrdinalIgnoreCase))
- Check(length<=uint.MaxValue,"FAT32 cannot store this file. Choose an NTFS or exFAT folder.",507);
+ Check(length<==uint.MaxValue,"FAT32 cannot store this file. Choose an NTFS or exFAT folder.",507);
  // Linux can represent zero-filled extents as holes. Recheck space for each write.
  var remaining=length-offset;
  Space(OperatingSystem.IsLinux()?Math.Min(remaining,Chunk):remaining);
