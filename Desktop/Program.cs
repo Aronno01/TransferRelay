@@ -29,7 +29,7 @@ public class App:Application{
  b.UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions{UseHeadlessDrawing=false}).SetupWithoutStarting();
  var w=new Shell();w.Show();
  for(int i=0;i<60;i++){Dispatcher.UIThread.RunJobs();System.Threading.Thread.Sleep(15);}
- w.CaptureRenderedFrame().Save("desktop.png");w.Close();
+ w.CaptureRenderedFrame().Save("assets/screenshots/desktop.png");w.Close();
 #else
  b.UsePlatformDetect().StartWithClassicDesktopLifetime(args);
 #endif

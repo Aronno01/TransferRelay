@@ -10,9 +10,11 @@ dotnet publish Desktop -c Release -r win-x64 --self-contained true -p:RuntimeFra
 # A clean publish must contain only the launcher. Runtime files belong in the bundle.
 test -s "$stage/TransferRelay.exe"
 test "$(find "$stage" -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
-mkdir -p "$stage/Documentation/Licenses"
-cp *.md "$stage/Documentation/"
-cp *.txt "$stage/Documentation/Licenses/"
+mkdir -p "$stage/Documentation/assets/branding"
+cp README.md CHANGELOG.md LICENSE "$stage/Documentation/"
+cp -r docs licenses "$stage/Documentation/"
+cp -r assets/screenshots "$stage/Documentation/assets/"
+cp assets/branding/{master,dark,download-windows}.svg "$stage/Documentation/assets/branding/"
 (cd "$stage" && zip -q -r -FS "../$name-win-x64.zip" .)
 test "$(unzip -Z1 "$out/$name-win-x64.zip" | cut -d/ -f1 | sort -u)" = "$(printf 'Documentation\nTransferRelay.exe')"
 zip -qr -FS "$out/$name-source.zip" . -x '*/obj/*' '*/bin/*' 'dist/*' '.git/*' '*/.avalonia-build-tasks/*' '*/__pycache__/*'

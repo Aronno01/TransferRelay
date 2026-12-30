@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   print('Resume',offsets[0],'elapsed',time.monotonic()-t,flush=True)
   assert offsets[0]==8388608 and sha(source)==sha(dst/source.name)
   assert not p.locator("#total").is_visible()
-  p.screenshot(path='sender.png',full_page=True)
+  p.screenshot(path='assets/screenshots/sender.png',full_page=True)
   p.set_viewport_size({'width':320,'height':600})
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   # Measure an in-browser synthetic selection separately from a real HTTP batch.
@@ -71,7 +71,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   assert ops==["start","put","finish"]*len(batch)
   assert all((dst/item["name"]).read_bytes()==item["buffer"] for item in batch)
   print("125 files verified sequentially in",time.monotonic()-t,flush=True)
-  p.screenshot(path="batch.png",full_page=True)
+  p.screenshot(path="assets/screenshots/batch.png",full_page=True)
   p.set_input_files("#picker",[{"name":str(i)+".txt","mimeType":"text/plain","buffer":b"x"} for i in range(2)])
   assert p.inner_text("#send")=="Send files" and p.locator("article").count()==2
   p.tap("#send");p.get_by_text("All files verified",exact=False).wait_for()

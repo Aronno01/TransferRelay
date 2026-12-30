@@ -9,7 +9,7 @@ Linux test environment with .NET 10.0.100 and headless Chromium. Windows x64 is 
 ## Browser
 
 * Selected 10,000 synthetic file handles in Chromium. Selection handling and layout took 107.7 ms in one run, excluding creation of the input files. Eight preview rows mounted. Checked navigation and removal. This measured selection only.
-* Selected and uploaded 125 distinct random binary files (97 through 221 bytes) in one batch over HTTP. Verified exact start, put, finish ordering and compared each saved file with its source. 33.87 s on a shared VM under concurrent load. See batch.png at 320 CSS pixels wide.
+* Selected and uploaded 125 distinct random binary files (97 through 221 bytes) in one batch over HTTP. Verified exact start, put, finish ordering and compared each saved file with its source. 33.87 s on a shared VM under concurrent load. See [batch.png](../assets/screenshots/batch.png) at 320 CSS pixels wide.
 * Interrupted a 20 MiB + 7 byte upload at its third chunk, restarted Kestrel, rejected the old token, reselected on a fresh page and confirmed the first resumed offset was 8388608. SHA-256 matched independently. Verified single-file layout, subsequent batches and retry after a forced HTTP 409. Missing or incorrect credentials and unexpected Host and Origin rejected.
 
 ## Receiver

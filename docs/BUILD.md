@@ -1,6 +1,6 @@
 # Building and testing TransferRelay
 
-[Back to TransferRelay](README.md) · [Verification report](VERIFICATION.md)
+[Back to TransferRelay](../README.md) · [Verification report](VERIFICATION.md)
 
 ## Build and test
 

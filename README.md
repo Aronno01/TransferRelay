@@ -1,11 +1,17 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/dark.svg">
-    <img src="brand/master.svg" alt="TransferRelay logo" width="84" height="84">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/dark.svg">
+    <img src="assets/branding/master.svg" alt="TransferRelay logo" width="84" height="84">
   </picture>
 </p>
 
 <h1 align="center">TransferRelay</h1>
+
+<p align="center">
+  <a href="https://github.com/Aronno01/TransferRelay/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Aronno01/TransferRelay?label=release&amp;color=203B46"></a>
+  <a href="https://github.com/Aronno01/TransferRelay/actions/workflows/build.yml"><img alt="Windows build" src="https://img.shields.io/github/actions/workflow/status/Aronno01/TransferRelay/build.yml?branch=main&amp;label=Windows"></a>
+  <a href="https://github.com/Aronno01/TransferRelay/releases"><img alt="Total release asset downloads" src="https://img.shields.io/github/downloads/Aronno01/TransferRelay/total?color=328579"></a>
+</p>
 
 <p align="center">
   <strong>Scan. Send. Resume.</strong><br>
@@ -14,14 +20,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/TransferRelay-1.0.1-win-x64.zip"><img src="brand/download-windows.svg" width="288" alt="Download TransferRelay for Windows x64 (ZIP)"></a>
+  <a href="https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/TransferRelay-1.0.1-win-x64.zip"><img src="assets/branding/download-windows.svg" width="288" alt="Download TransferRelay for Windows x64 (ZIP)"></a>
   <br>
   <a href="https://github.com/Aronno01/TransferRelay/releases/tag/v1.0.1">v1.0.1</a> · Portable ZIP · 52.3 MiB · <a href="https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/SHA256SUMS.txt">SHA-256 checksums</a>
 </p>
 
 <p align="center">
-  <a href="desktop.png"><img src="desktop.png" width="71%" alt="Desktop receiver with folder selection, network confirmation and Start Receiving"></a>
-  <a href="sender.png"><img src="sender.png" width="24%" alt="Phone browser showing a verified transfer and the Send more files button"></a>
+  <a href="assets/screenshots/desktop.png"><img src="assets/screenshots/desktop.png" width="71%" alt="Desktop receiver with folder selection, network confirmation and Start Receiving"></a>
+  <a href="assets/screenshots/sender.png"><img src="assets/screenshots/sender.png" width="24%" alt="Phone browser showing a verified transfer and the Send more files button"></a>
 </p>
 
 ## Send your first file
@@ -52,7 +58,7 @@ TransferRelay saves the bytes your browser provides without recompression. For c
 <details>
 <summary><strong>Can I send a whole batch or a large video?</strong></summary>
 
-Yes. TransferRelay has no fixed file-size or batch-count limit. It shows eight previews per page and verifies one file before starting the next. If a file fails, the queue pauses there. [See a 125-file batch](batch.png).
+Yes. TransferRelay has no fixed file-size or batch-count limit. It shows eight previews per page and verifies one file before starting the next. If a file fails, the queue pauses there. [See a 125-file batch](assets/screenshots/batch.png).
 
 Your browser, device and destination drive still have limits. Choose NTFS or exFAT for files of 4 GiB or larger. Windows needs enough room for the remaining bytes plus a 1 MiB reserve.
 
@@ -83,4 +89,9 @@ Stop receiving. For a damaged partial, choose **Discard partial** on that row an
 
 ## Project resources
 
-[Build and test](BUILD.md) · [Transfer protocol and security](PROTOCOL.md) · [Test results](VERIFICATION.md) · [Changelog](CHANGELOG.md) · [Third-party notices](NOTICE.txt) · [Report an issue](https://github.com/Aronno01/TransferRelay/issues)
+[Build and test](docs/BUILD.md) · [Transfer protocol and security](docs/PROTOCOL.md) · [Test results](docs/VERIFICATION.md) · [Changelog](CHANGELOG.md) · [Third-party notices](licenses/NOTICE.txt) · [Report an issue](https://github.com/Aronno01/TransferRelay/issues)
+
+
+## License
+
+TransferRelay is available under the [MIT License](LICENSE). Bundled libraries, fonts and other third-party components retain their [own licenses](licenses/NOTICE.txt).

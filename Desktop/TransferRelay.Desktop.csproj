@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup Condition="'$(Preview)' == 'true'"><DefineConstants>PREVIEW</DefineConstants></PropertyGroup>
-<PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>TransferRelay</AssemblyName><ApplicationIcon>../brand/icon.ico</ApplicationIcon></PropertyGroup>
+<PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>TransferRelay</AssemblyName><ApplicationIcon>../assets/branding/icon.ico</ApplicationIcon></PropertyGroup>
 <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(Configuration)' == 'Release'">
   <PublishSingleFile>true</PublishSingleFile>
   <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
