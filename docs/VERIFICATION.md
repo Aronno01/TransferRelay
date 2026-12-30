@@ -41,4 +41,4 @@ Verified 53691285528 bytes after 00:14:00.7458377 SHA-256 2c477250e0bde90d5df037
 
 ## Scope
 
-The browser tests used a private address on one machine. Physical Wi-Fi, device-specific file pickers, Windows drive capacity and FAT32 checks, phone backgrounding, maximum-size and memory limits on individual devices are unverified. Desktop screenshot shows the unchanged desktop layout from the previous preview. No independent security review.
+The browser tests used a private address on one machine. Physical Wi-Fi, device-specific file pickers, Windows drive capacity and FAT32 checks, phone backgrounding, maximum-size and memory limits on individual devices are unverified. The README device mockup pairs a headless Avalonia capture with a Chromium sender capture from the same byte-checked transfer. The computer name, address and folder are illustrative, and the sample QR encodes a plain-text note. The device frames are artwork. No independent security review.

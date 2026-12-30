@@ -26,8 +26,9 @@
 </p>
 
 <p align="center">
-  <a href="assets/screenshots/desktop.png"><img src="assets/screenshots/desktop.png" width="71%" alt="Desktop receiver with folder selection, network confirmation and Start Receiving"></a>
-  <a href="assets/screenshots/sender.png"><img src="assets/screenshots/sender.png" width="24%" alt="Phone browser showing a verified transfer and the Send more files button"></a>
+  <a href="assets/screenshots/overview.webp"><img src="assets/screenshots/overview.webp" width="100%" alt="TransferRelay on a laptop and phone showing the same verified file. The example QR code does not pair devices."></a>
+  <br>
+  <sub><a href="assets/screenshots/receiver-verified.png">Desktop receiver</a> &nbsp; · &nbsp; <a href="assets/screenshots/sender-verified.png">Phone sender</a> &nbsp; · &nbsp; <a href="assets/screenshots/batch.png">Batch transfer</a></sub>
 </p>
 
 ## Send your first file
