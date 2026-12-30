@@ -33,15 +33,21 @@
 
 **Jump to:** [Quick start](#send-your-first-file) · [Resume](#if-the-connection-drops) · [FAQs](#common-questions) · [Project resources](#project-resources)
 
+## How it works
+
+| 1 · Scan | 2 · Send | 3 · Resume |
+| :--- | :--- | :--- |
+| Start receiving on Windows, then scan the QR code with your phone. | Select files in your browser. The PC verifies each file with SHA-256. | Retry or reselect unfinished originals to continue from the last saved chunk. |
+
 ## At a glance
 
 | Aspect | Details |
-| --- | --- |
-| **Direction** | Phone browser → Windows x64 PC |
-| **Connection** | Same trusted Wi-Fi; internet access is not required |
-| **Integrity** | Browser-provided bytes are saved without recompression and checked with SHA-256 |
-| **Recovery** | Resume interrupted files from the last saved chunk |
-| **Capacity** | Batches and large files, subject to browser, device and drive limits |
+| :--- | :--- |
+| Direction | Phone browser → Windows x64 PC |
+| Connection | Same trusted Wi-Fi; internet access is not required |
+| Integrity | Browser-provided bytes are saved without recompression and checked with SHA-256 |
+| Recovery | Resume interrupted files from the last saved chunk |
+| Capacity | Batches and large files, subject to browser, device and drive limits |
 
 ## Before you start
 
