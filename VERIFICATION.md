@@ -2,7 +2,7 @@
 
 Version 1.0.1 retains the 0.3.0 transfer logic. Browser and large-file measurements below were taken on 0.3.0. The release build reruns the console regression suite and checks archive integrity.
 
-The 1.0.1 distribution bundles the executable and places guides and notices in Documentation. The release script checks the extracted layout. A Windows launch smoke test is included in CI. Native launch still requires a Windows run.
+The 1.0.1 distribution bundles the executable and places guides and notices in Documentation. The release script checks the extracted layout. A Windows launch smoke test is included in CI. The [Windows CI run](https://github.com/Aronno01/TransferRelay/actions/runs/52772993176) passed the regression suite and opened a main window from a fresh standalone build. This check did not launch the exact ZIP from the release page.
 
 Linux test environment with .NET 10.0.100 and headless Chromium. Windows x64 is cross-published with .NET and ASP.NET Core 10.0.16.
 
@@ -41,4 +41,4 @@ Verified 53691285528 bytes after 00:14:00.7458377 SHA-256 2c477250e0bde90d5df037
 
 ## Scope
 
-The browser tests used a private address on one machine. Native Windows launch, physical Wi-Fi, device-specific file pickers, Windows drive capacity and FAT32 checks, phone backgrounding, maximum-size and memory limits on individual devices are unverified. Desktop screenshot shows the unchanged desktop layout from the previous preview. No independent security review.
+The browser tests used a private address on one machine. Physical Wi-Fi, device-specific file pickers, Windows drive capacity and FAT32 checks, phone backgrounding, maximum-size and memory limits on individual devices are unverified. Desktop screenshot shows the unchanged desktop layout from the previous preview. No independent security review.

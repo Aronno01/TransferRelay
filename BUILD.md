@@ -1,0 +1,26 @@
+# Building and testing TransferRelay
+
+[Back to TransferRelay](README.md) · [Verification report](VERIFICATION.md)
+
+## Build and test
+
+With .NET SDK 10 (tested SDK 10.0.100), run dotnet run --project Tests. From a clean Linux checkout with zip, unzip and sha256sum run bash release.sh. Outputs are in dist/1.0.1/. Windows users can use the publish command from the workflow. Use a clean output directory for each release. Desktop uses Avalonia and QRCoder. Core owns storage, Server owns Kestrel and embedded web assets. Tests is a console harness.
+
+For a headless screenshot run dotnet run --project Desktop -p:Preview=true (changes restore graph, restore release before committing). For browser integration run dotnet build Tests then python Tests/browser.py with Python 3.11+, Playwright, /usr/bin/chromium and an isolated private IPv4 adapter. This binds TCP 18787 temporarily. The script measures resume elapsed time including hashing. Run python Tests/benchmark.py after a Release build to collect CPU and peak RSS. Real Wi-Fi benchmarks are still required.
+
+### Large HTTP integration test
+
+On Linux with a sparse-capable filesystem, use dotnet run --project Tests -c Release -- --large on an isolated private network. This opens port 18789 temporarily. It sends 12,801 full 4 MiB zero-filled chunks and a distinct 24-byte trailer using HTTP. The receiver verifies every digest, records every acknowledgement and rereads the full logical file for verification. Ensure sufficient storage for 51 GiB if sparse files are unavailable. The test uses a temporary directory and removes its own data on completion.
+
+## Manual release gate
+
+On clean Windows x64 without .NET, verify checksums, launch and check taskbar, focus, Narrator and folder dialog. Test 900×640 at 100/125/150/200%, long paths, Bengali and emoji. Rapidly alternate tabs, toggle advanced settings and reduced motion. Record frame times at 60 and 120 Hz while sending. On Safari and Android Chrome try QR, link, portrait and landscape, multiple files, removal and screen lock. Disable Wi-Fi during a large synthetic upload, stop and restart, reject the old link, reselect, compare Get-FileHash and verify collision naming. Test full and disconnected drives, permission denial, links, concurrent senders and large ordinary files over 50 GiB before relying on them.
+
+
+## Runtime notes
+
+- The portable Windows executable includes .NET. Native libraries unpack under the current user's temporary directory. Preferences are saved under `%LOCALAPPDATA%\TransferRelay`. Extract upgrades into a fresh folder.
+- Advanced network settings allow a manual private IPv4 address and port. The override takes precedence after adapter changes. For a narrower Windows Firewall rule, restrict inbound TCP to the app, configured port, private profile and local subnet.
+- The sender needs precise browser byte offsets and reads an original before requesting a transfer. Closing the tab loses the pending selection. A retained receipt can prevent repeat uploads, but a file sent again after its receipt expires may create another copy. After 99 numbered alternatives, the receiver chooses a short random suffix.
+- The desktop shows **Waiting for phone** after 12 seconds without a confirmed chunk. Slow links can also trigger this state. Check the phone for errors. Records appear after starting the receiver. **Verified on receipt** describes the previous successful transfer. The PC does not rehash all historical files at startup or automatically clean orphaned recovery files.
+- The release targets Windows x64. There is no ARM64 package or installer.

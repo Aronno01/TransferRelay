@@ -1,48 +1,86 @@
-# TransferRelay 1.0.1
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/dark.svg">
+    <img src="brand/master.svg" alt="TransferRelay logo" width="84" height="84">
+  </picture>
+</p>
 
-**Scan. Send. Resume.**
+<h1 align="center">TransferRelay</h1>
 
-Transfer original file bytes from your phone's browser to a Windows PC over a trusted local network. Scan the QR code, select files and keep the page open. The PC verifies each file with SHA-256 before the next one starts. No account, cloud service or phone app is required.
+<p align="center">
+  <strong>Scan. Send. Resume.</strong><br>
+  Send photos, videos and documents from your phone’s browser to a Windows PC over Wi-Fi.<br>
+  No cable, phone app, account or cloud upload required.
+</p>
 
-[Download for Windows x64](https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/TransferRelay-1.0.1-win-x64.zip) · [Release and checksums](https://github.com/Aronno01/TransferRelay/releases/tag/v1.0.1) · [Test results](VERIFICATION.md)
+<p align="center">
+  <a href="https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/TransferRelay-1.0.1-win-x64.zip"><img src="brand/download-windows.svg" width="288" alt="Download TransferRelay for Windows x64 (ZIP)"></a>
+  <br>
+  <a href="https://github.com/Aronno01/TransferRelay/releases/tag/v1.0.1">v1.0.1</a> · Portable ZIP · 52.3 MiB · <a href="https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/SHA256SUMS.txt">SHA-256 checksums</a>
+</p>
 
-> Use only on trusted networks. HTTP traffic is unencrypted. The executable is unsigned.
+<p align="center">
+  <a href="desktop.png"><img src="desktop.png" width="71%" alt="Desktop receiver with folder selection, network confirmation and Start Receiving"></a>
+  <a href="sender.png"><img src="sender.png" width="24%" alt="Phone browser showing a verified transfer and the Send more files button"></a>
+</p>
 
-## Getting started
+## Send your first file
 
-Right-click the ZIP, select **Extract All** and choose a new folder. Double-click **TransferRelay.exe**. If Windows hides extensions, look for **TransferRelay** with type **Application**. The only other item is the Documentation folder.
+Connect your phone and PC to the **same trusted Wi-Fi network**. The devices need to reach each other, even when there’s no internet access.
 
-The portable app includes .NET. At launch the runtime unpacks native libraries into the current user’s temporary directory. No installation is needed. Verify the ZIP checksum and keep Windows security protections enabled. When upgrading, extract into an empty folder so older DLLs stay out of view.
+1. **Open TransferRelay on your PC.** [Download the Windows ZIP](https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/TransferRelay-1.0.1-win-x64.zip), right-click it and choose **Extract All**. Open the new folder and double-click **TransferRelay.exe**. No installer or separate .NET download is needed.
+2. **Choose where to save files.** Click **Choose folder**, confirm you trust the network and click **Start Receiving**. A QR code appears.
+3. **Scan with your phone.** Open the link from your camera, tap **Select files**, review your selection and tap **Send files**. Keep the tab open and your screen awake.
+4. **Check the result.** When your phone says **All files verified on your PC**, click **Open folder** on the PC. Choose **Stop Receiving** when you’re done to revoke the link.
 
-1. Choose a local receiving folder. In Settings choose the PC address on your phone's Wi-Fi. Use Advanced for a manual address or port. Save. Preferences live under LocalAppData/TransferRelay.
-2. Confirm a trusted network and start receiving. If prompted by Windows Defender Firewall, allow only Private networks. For tighter access restrict inbound TCP to this executable, selected port and local subnet in Advanced Firewall. Avoid public or isolated guest Wi-Fi.
-3. Scan the code. Choose files and tap Send. Keep the browser awake through preparation, upload and verification. A full local read before upload is expected. For originals use Files. Photos can convert media.
-4. If disconnected, retry or rescan and reselect the same original. Stop receiving to revoke access. Stop before removing a record. Clearing a receipt leaves the final file in place and allows another copy.
+> [!IMPORTANT]
+> Transfers use unencrypted HTTP. Anyone with the pairing link can send files while the receiver is running. Use a private network and a folder outside cloud sync. The Windows executable is unsigned. Keep Windows security protections enabled.
 
-Select any number of files your device can provide. Browse the selection eight at a time and remove unwanted files before starting. TransferRelay prepares, sends and verifies one file at a time in selection order. If one fails, the queue pauses there. Retry to continue. Keep the tab open. Closing it loses the pending selection, but the PC retains partial transfers. After verification, tap Send more files to begin another batch. The oldest completed receipts expire as new transfers need room. The PC keeps the actual files. Sending an original again after its receipt expires will create a new copy.
+## If the connection drops
 
-There is no fixed TransferRelay file-size or selection-count ceiling. Windows needs enough free space for the remaining bytes plus a 1 MiB safety margin. FAT32 can store at most 4 GiB minus one byte per file. Choose a local NTFS or exFAT destination for large videos. Filesystem, quota, memory and browser picker limits still apply. The sender needs exact browser byte offsets and reads each original once to identify it before uploading. Storage is checked after identification so resumed transfers only need room for the missing bytes.
+Tap **Retry** if the page is still open. If you closed the tab or restarted the receiver, scan the current QR code and select the **same unfinished originals** again. TransferRelay rereads each file to identify it, then resumes from the last chunk the PC saved.
 
-The receiver retains up to 100 recent records, separate from the phone queue. If every slot holds an unfinished or unresolved transfer, finish one or explicitly clear it before sending new files. The same name, size and digest reuse a retained receipt. If the base name and its first 99 numbered alternatives are occupied, the receiver uses a short random suffix. When reselecting after a long batch, pick the unfinished files to avoid extra copies of older files.
+## Common questions
 
-If a checksum fails, stop receiving, confirm Discard partial on the affected row, start again and scan the new code. Pick the same original. For a changed final file, clear its receipt instead. Neither action deletes the final file. If a recovery record cannot be read, use another folder and preserve the original folder for repair.
+<details>
+<summary><strong>Will my photos and videos keep their original quality?</strong></summary>
 
-Read PROTOCOL.md before use. HTTP is unencrypted. Use an exclusive folder outside cloud sync. No internet is needed at runtime.
+TransferRelay saves the bytes your browser provides without recompression. For camera originals, select files from **Files** when possible. A photo library may convert media before handing it to the browser. The PC verifies each chunk and the complete file using SHA-256.
 
-## Build and test
+</details>
 
-With .NET SDK 10 (tested SDK 10.0.100), run dotnet run --project Tests. From a clean Linux checkout with zip, unzip and sha256sum run bash release.sh. Outputs are in dist/1.0.1/. Windows users can use the publish command from the workflow. Use a clean output directory for each release. Desktop uses Avalonia and QRCoder. Core owns storage, Server owns Kestrel and embedded web assets. Tests is a console harness.
+<details>
+<summary><strong>Can I send a whole batch or a large video?</strong></summary>
 
-For a headless screenshot run dotnet run --project Desktop -p:Preview=true (changes restore graph, restore release before committing). For browser integration run dotnet build Tests then python Tests/browser.py with Python 3.11+, Playwright, /usr/bin/chromium and an isolated private IPv4 adapter. This binds TCP 18787 temporarily. The script measures resume elapsed time including hashing. Run python Tests/benchmark.py after a Release build to collect CPU and peak RSS. Real Wi-Fi benchmarks are still required.
+Yes. TransferRelay has no fixed file-size or batch-count limit. It shows eight previews per page and verifies one file before starting the next. If a file fails, the queue pauses there. [See a 125-file batch](batch.png).
 
-### Large HTTP integration test
+Your browser, device and destination drive still have limits. Choose NTFS or exFAT for files of 4 GiB or larger. Windows needs enough room for the remaining bytes plus a 1 MiB reserve.
 
-On Linux with a sparse-capable filesystem, use dotnet run --project Tests -c Release -- --large on an isolated private network. This opens port 18789 temporarily. It sends 12,801 full 4 MiB zero-filled chunks and a distinct 24-byte trailer using HTTP. The receiver verifies every digest, records every acknowledgement and rereads the full logical file for verification. Ensure sufficient storage for 51 GiB if sparse files are unavailable. The test uses a temporary directory and removes its own data on completion.
+</details>
 
-## Manual release gate
+<details>
+<summary><strong>What if my phone can’t connect?</strong></summary>
 
-On clean Windows x64 without .NET, verify checksums, launch and check taskbar, focus, Narrator and folder dialog. Test 900×640 at 100/125/150/200%, long paths, Bengali and emoji. Rapidly alternate tabs, toggle advanced settings and reduced motion. Record frame times at 60 and 120 Hz while sending. On Safari and Android Chrome try QR, link, portrait and landscape, multiple files, removal and screen lock. Disable Wi-Fi during a large synthetic upload, stop and restart, reject the old link, reselect, compare Get-FileHash and verify collision naming. Test full and disconnected drives, permission denial, links, concurrent senders and large ordinary files over 50 GiB before relying on them.
+Check that both devices are on the same network. Guest Wi-Fi can block connections between devices. In **Settings**, select the PC address on your phone’s network. If Windows Firewall prompts you, allow access only on **Private networks**. Start receiving again and scan the new code. You can also use **Copy link**.
 
-## Limitations
+</details>
 
-No native Windows, physical phone, high refresh rate or maximum-size certification. Verified on receipt describes the last successful transfer. The PC does not rehash every historical file on startup. One operation at a time. After 12 seconds without a confirmed chunk, the desktop shows Waiting for phone. Slow links can also trigger this indicator. Some errors only appear on the phone. Records appear after starting. After an adapter change, verify the selected IP before starting again. A manual override takes precedence. The app does not clean orphaned recovery files. Rehashing after reselection can take time. The sender uses browser timeouts. No ARM64 package or installer.
+<details>
+<summary><strong>What happens if a filename already exists?</strong></summary>
+
+TransferRelay keeps the existing file and gives a different file a name such as <code>Video (1).mp4</code>. If the name, size and SHA-256 match a recent transfer, it verifies the existing copy instead. To receive another copy, stop receiving and choose **Clear record** for that file. This keeps the saved file.
+
+The PC retains up to 100 recent records. Old completion records expire automatically. If all slots contain unfinished transfers, finish one or explicitly discard an unwanted partial to free a slot.
+
+</details>
+
+<details>
+<summary><strong>What should I do if verification fails?</strong></summary>
+
+Stop receiving. For a damaged partial, choose **Discard partial** on that row and confirm. Start receiving again, scan the new code and select the original. If an already delivered file changed, clear its record instead. If a recovery record cannot be read, preserve the folder and choose another destination.
+
+</details>
+
+## Project resources
+
+[Build and test](BUILD.md) · [Transfer protocol and security](PROTOCOL.md) · [Test results](VERIFICATION.md) · [Changelog](CHANGELOG.md) · [Third-party notices](NOTICE.txt) · [Report an issue](https://github.com/Aronno01/TransferRelay/issues)
