@@ -25,29 +25,34 @@
   <a href="https://github.com/Aronno01/TransferRelay/releases/tag/v1.0.1">v1.0.1</a> · Portable ZIP · 52.3 MiB · <a href="https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/SHA256SUMS.txt">SHA-256 checksums</a>
 </p>
 
+**Jump to:** [Quick start](#send-your-first-file) · [Resume](#if-the-connection-drops) · [FAQs](#common-questions) · [Project resources](#project-resources)
+
 <p align="center">
   <a href="assets/screenshots/overview.webp"><img src="assets/screenshots/overview.webp" width="100%" alt="TransferRelay on a laptop and phone showing the same verified file. The example QR code does not pair devices."></a>
   <br>
   <sub><a href="assets/screenshots/receiver-verified.png">Desktop receiver</a> &nbsp; · &nbsp; <a href="assets/screenshots/sender-verified.png">Phone sender</a> &nbsp; · &nbsp; <a href="assets/screenshots/batch.png">Batch transfer</a></sub>
 </p>
 
-**Jump to:** [Quick start](#send-your-first-file) · [Resume](#if-the-connection-drops) · [FAQs](#common-questions) · [Project resources](#project-resources)
 
 ## How it works
 
-| 1 · Scan | 2 · Send | 3 · Resume |
-| :--- | :--- | :--- |
-| Start receiving on Windows, then scan the QR code with your phone. | Select files in your browser. The PC verifies each file with SHA-256. | Retry or reselect unfinished originals to continue from the last saved chunk. |
+1. **Scan** — Start receiving on Windows, then scan the QR code with your phone.
 
-## At a glance
+2. **Send** — Select files in your browser. The PC verifies each file with SHA-256.
+
+3. **Resume** — Retry or reselect unfinished originals to continue from the last saved chunk.
+
+## Why TransferRelay
+
+TransferRelay offers a local, account-free way to move original files from a phone browser to Windows. No phone app, cable or cloud upload is needed; interrupted transfers can resume, and received files are checked with SHA-256.
 
 | Aspect | Details |
 | :--- | :--- |
-| Direction | Phone browser → Windows x64 PC |
-| Connection | Same trusted Wi-Fi; internet access is not required |
-| Integrity | Browser-provided bytes are saved without recompression and checked with SHA-256 |
-| Recovery | Resume interrupted files from the last saved chunk |
-| Capacity | Batches and large files, subject to browser, device and drive limits |
+| **Direction** | Phone browser → Windows x64 PC |
+| **Connection** | Same trusted Wi-Fi; internet access is not required |
+| **Integrity** | Browser-provided bytes are saved without recompression and checked with SHA-256 |
+| **Recovery** | Resume interrupted files from the last saved chunk |
+| **Capacity** | Batches and large files, subject to browser, device and drive limits |
 
 ## Before you start
 
@@ -61,8 +66,11 @@
 Connect your phone and PC to the **same trusted Wi-Fi network**. The devices need to reach each other, even when there’s no internet access.
 
 1. **Open TransferRelay on your PC.** [Download the Windows ZIP](https://github.com/Aronno01/TransferRelay/releases/download/v1.0.1/TransferRelay-1.0.1-win-x64.zip), right-click it and choose **Extract All**. Open the new folder and double-click **TransferRelay.exe**. No installer or separate .NET download is needed.
+
 2. **Choose where to save files.** Click **Choose folder**, confirm you trust the network and click **Start Receiving**. A QR code appears.
+
 3. **Scan with your phone.** Open the link from your camera, tap **Select files**, review your selection and tap **Send files**. Keep the tab open and your screen awake.
+
 4. **Check the result.** When your phone says **All files verified on your PC**, click **Open folder** on the PC. Choose **Stop Receiving** when you’re done to revoke the link.
 
 > [!IMPORTANT]
