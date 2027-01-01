@@ -46,23 +46,26 @@ p{position:absolute;left:64px;top:421px;line-height:1.33;margin:0;font-weight:45
 .glass:after{content:"";position:absolute;bottom:5px;left:32%;width:36%;height:3px;border-radius:20px;background:#111}
 .mobile:before,.mobile:after{content:"";position:absolute;top:119px;left:-2px;width:2px;height:31px;background:#545659;border-radius:2px;box-shadow:0 40px #545659}
 .mobile:after{left:auto;right:-2px;top:142px;height:49px;box-shadow:none}
-figure,main:has(:target) :is(.hardware,.scene){display:none}
-main:has(:target) figure{margin:0;position:absolute;background:url(../screenshots/overview.png) center/cover}
-#share:target{display:block}
-figure img{position:absolute}
-.pc{left:278px;top:103px;width:1042px;height:627px;border-radius:5px}
-.phone{left:1338px;top:265px;width:248px;height:494px}
-main:has(:target){width:1774px;height:887px;border-radius:36px}
-main:has(:target) figure{inset:0;transform:none;mask-image:none}
+/* README: keep both screens fully visible at 1280 × 704, rendered at 2x. */
+main:has(:target){height:704px;border-radius:32px}
 main:has(:target) :is(header,h1,p){display:none}
-#receive, #receive:target ~ #share{display:none}
-#receive:target{display:block}
+main:has(:target) .lid{left:108px;top:56px;width:854px;height:542px;padding:19px 12px 22px}
+main:has(:target) .lid:before{top:7px}
+main:has(:target) .base{left:50px;top:595px;width:970px;height:22px}
+main:has(:target) .shadow{left:60px;top:608px;width:955px}
+main:has(:target) .mobile{left:978px;top:99px;transform:scale(1.22);transform-origin:top left}
+.hardware .upload,main:has(#receive:target) .download{display:none}
+main:has(#receive:target) .upload{display:block}
 </style>
 <main>
+<span id="receive"></span><span id="share"></span>
 <div class="scene"></div>
 <div class="hardware">
   <div class="shadow"></div>
-  <div class="lid"><img src="pc-share-2x.png" alt="Windows shares two files"></div>
+  <div class="lid">
+    <img class="download" src="pc-share-2x.png" alt="Windows shares two files">
+    <img class="upload" src="pc-receive-2x.png" alt="Windows verifies Studio.png">
+  </div>
   <div class="base"></div>
   <div class="mobile"><div class="glass">
     <div class="status">9:41<svg width="39" height="10" viewBox="0 0 39 10" fill="#151619" aria-hidden="true">
@@ -70,17 +73,10 @@ main:has(:target) :is(header,h1,p){display:none}
       <rect x="25" y="1.5" width="12" height="7" rx="2" stroke="#333" stroke-width=".7" fill="none"/>
       <rect x="26" y="2.5" width="10" height="5" rx="1.2"/>
     </svg></div>
-    <img src="../screenshots/phone-download.png" alt="Phone browser with both downloads">
+    <img class="upload" src="../screenshots/sender-verified.png" alt="Phone shows verified upload">
+    <img class="download" src="../screenshots/phone-download.png" alt="Phone browser with both downloads">
   </div></div>
 </div>
-<figure id="receive">
-<img class="pc" src="../screenshots/receiver-verified.png" alt="Windows verifies Studio.png">
-<img class="phone" src="../screenshots/sender-verified.png" alt="Phone shows verified upload">
-</figure>
-<figure id="share">
-<img class="pc" src="../screenshots/pc-share.png" alt="Two files shared from Windows">
-<img class="phone" src="../screenshots/phone-download.png" alt="Phone browser with download buttons">
-</figure>
 <header><img src="master.svg" alt="">TransferRelay</header>
 <h1>Send files.<br><em>Both ways.</em></h1>
 <p>Windows, iPhone and Android<br>on the same Wi-Fi.</p>
