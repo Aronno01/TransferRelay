@@ -15,17 +15,17 @@
 
 <p align="center">
   <strong>Scan. Send. Resume.</strong><br>
-  Send photos, videos and documents between your phone’s browser and a Windows PC over Wi-Fi.<br>
+  Send photos, videos and documents both ways between Windows and your iPhone, iPad or Android device over Wi-Fi.<br>
   No cable, phone app, account or cloud upload required.
 </p>
 
 <p align="center">
-  <a href="https://github.com/Aronno01/TransferRelay/releases/latest"><img src="assets/branding/download-windows.svg" width="288" alt="Download TransferRelay for Windows x64 (ZIP)"></a>
+  <a href="https://github.com/Aronno01/TransferRelay/releases/download/v1.1.1/TransferRelay-1.1.1-win-x64.zip"><img src="assets/branding/download-windows.svg" width="288" alt="Download TransferRelay for Windows x64 (ZIP)"></a>
   <br>
-  <a href="https://github.com/Aronno01/TransferRelay/releases/latest">Latest published release</a> · Portable ZIP · <a href="https://github.com/Aronno01/TransferRelay/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums</a>
+  <a href="https://github.com/Aronno01/TransferRelay/releases/tag/v1.1.1">v1.1.1</a> · Portable ZIP · 53.7 MiB · <a href="https://github.com/Aronno01/TransferRelay/releases/download/v1.1.1/SHA256SUMS.txt">SHA-256 checksums</a>
 </p>
 
-**Jump to:** [Phone to PC](#send-your-first-file) · [PC to phone](#send-from-windows-to-your-phone) · [Resume](#if-the-connection-drops) · [FAQs](#common-questions) · [Project resources](#project-resources)
+[Get started](#get-started) · [Phone to PC](#phone-to-pc) · [PC to phone](#pc-to-phone) · [Resume](#if-the-connection-drops) · [FAQs](#common-questions) · [Project resources](#project-resources)
 
 <p align="center">
   <a href="assets/screenshots/overview.png"><img src="assets/screenshots/overview.png" width="100%" alt="TransferRelay on a laptop and phone showing the same verified file. The example QR code does not pair devices."></a>
@@ -34,58 +34,28 @@
 </p>
 
 
-## Send from Windows to your phone
+## Get started
 
-Requires **TransferRelay 1.1** or later. The download button above opens the latest published release. Check its version before downloading.
-
-1. Connect both devices to the same trusted Wi-Fi. Open TransferRelay and click **Send to phone**. Stop receiving first if necessary.
-2. Click **Choose files**, review the list, confirm the network and click **Start Sharing**. Keep the PC awake.
-3. Scan the QR code and tap **Download** beside each file you want. Check browser downloads on Android or **Files → Downloads** on iPhone.
-4. Wait for downloads to finish on the phone, then click **Stop Sharing**. This revokes the link, cancels active streams and releases the files.
-
-Anyone with the link can download the selected files while sharing is active. Use a trusted network. The browser controls saving, renaming and resume. If a download fails, retry while the session is open. A new session requires a fresh scan.
-
-## From phone to PC
-
-1. **Scan** — Start receiving on Windows, then scan the QR code with your phone.
-
-2. **Send** — Select files in your browser. The PC verifies each file with SHA-256.
-
-3. **Resume** — Retry or reselect unfinished originals to continue from the last saved chunk.
-
-## Why TransferRelay
-
-TransferRelay offers a local, account-free way to move original files between Windows and a phone browser. No phone app, cable or cloud upload is needed. Choose one direction per session.
-
-| Aspect | Details |
-| :--- | :--- |
-| **Direction** | Phone browser ↔ Windows x64 PC |
-| **Connection** | Same trusted Wi-Fi; internet access is not required |
-| **Integrity** | Original bytes in both directions. Windows verifies uploads with SHA-256. |
-| **Recovery** | Uploads resume from saved chunks. Downloads support browser range requests within the session. |
-| **Capacity** | Batches and large files, subject to browser, device and drive limits |
-
-## Before you start
-
-- Use a private, trusted network where the phone and PC can reach each other.
-- Leave enough free space on the PC. Use NTFS or exFAT for files of 4 GiB or larger.
-- Transfers use unencrypted HTTP. Keep the pairing link private and stop the session when finished.
-- The Windows executable is unsigned. Keep Windows security protections enabled.
-
-## Send your first file
-
-Connect your phone and PC to the **same trusted Wi-Fi network**. The devices need to reach each other, even when there’s no internet access.
-
-1. **Open TransferRelay on your PC.** [Download the Windows ZIP](https://github.com/Aronno01/TransferRelay/releases/latest), right-click it and choose **Extract All**. Open the new folder and double-click **TransferRelay.exe**. No installer or separate .NET download is needed.
-
-2. **Choose where to save files.** Click **Choose folder**, confirm you trust the network and click **Start Receiving**. A QR code appears.
-
-3. **Scan with your phone.** Open the link from your camera, tap **Select files**, review your selection and tap **Send files**. Keep the tab open and your screen awake.
-
-4. **Check the result.** When your phone says **All files verified on your PC**, click **Open folder** on the PC. Choose **Stop Receiving** when you’re done to revoke the link.
+1. [Download the Windows x64 ZIP](https://github.com/Aronno01/TransferRelay/releases/download/v1.1.1/TransferRelay-1.1.1-win-x64.zip), right-click it and select **Extract All**. Open **TransferRelay.exe** in the extracted folder. No installer or separate .NET runtime is required.
+2. Connect both devices to the **same trusted Wi-Fi network**. They need to reach each other, even when there’s no internet access.
+3. Choose a direction below. To switch directions, stop the current session and scan the new QR code.
 
 > [!IMPORTANT]
-> Transfers use unencrypted HTTP. Anyone with the pairing link can send files while the receiver is running. Use a private network and a folder outside cloud sync. The Windows executable is unsigned. Keep Windows security protections enabled.
+> TransferRelay uses unencrypted HTTP. Anyone with the link can upload while you receive or download the files you share. Keep the link private and stop the session when you finish. The Windows executable is unsigned. Keep Windows security protections enabled.
+
+## Phone to PC
+
+1. On Windows, click **Choose folder**, confirm you trust the network and click **Start Receiving**.
+2. Scan the QR code with your phone, open the link in your browser and tap **Select files**. Review the list and tap **Send files**.
+3. Keep the tab open and the screen awake. Windows checks each chunk and the complete file with SHA-256.
+4. When your phone says **All files verified on your PC**, click **Open folder** on Windows, then **Stop Receiving**.
+
+## PC to phone
+
+1. On Windows, click **Send to phone** and **Choose files**. Review the selection, confirm you trust the network and click **Start Sharing**.
+2. Scan the QR code with your phone. Tap **Download** beside each file you want. Only the files you selected on Windows are available.
+3. Check your browser’s downloads on Android or **Files → Downloads** on iPhone or iPad. Your browser controls saving, renaming and resume.
+4. Keep the PC awake until the downloads finish, then click **Stop Sharing**. This revokes the link and cancels any remaining downloads.
 
 ## If the connection drops
 
@@ -116,7 +86,7 @@ Your browser, device and destination drive still have limits. Choose NTFS or exF
 <details>
 <summary><strong>What if my phone can’t connect?</strong></summary>
 
-Check that both devices are on the same network. Guest Wi-Fi can block connections between devices. In **Settings**, select the PC address on your phone’s network. If Windows Firewall prompts you, allow access only on **Private networks**. Start receiving again and scan the new code. You can also use **Copy link**.
+Check that both devices are on the same network. Guest Wi-Fi can block connections between devices. In **Settings**, select the PC address on your phone’s network. If Windows Firewall prompts you, allow access only on **Private networks**. Restart the session and scan the new code. You can also use **Copy link**.
 
 </details>
 
@@ -125,7 +95,7 @@ Check that both devices are on the same network. Guest Wi-Fi can block connectio
 
 TransferRelay keeps the existing file and gives a different file a name such as <code>Video (1).mp4</code>. If the name, size and SHA-256 match a recent transfer, it verifies the existing copy instead. To receive another copy, stop receiving and choose **Clear record** for that file. This keeps the saved file.
 
-If you moved the saved copy, send the original again to receive a new copy. The PC retains up to 100 recent records. Old completion records expire automatically. If all slots contain unfinished transfers, finish one or explicitly discard an unwanted partial to free a slot.
+If you moved the saved file, send the original again to receive a new copy. The PC retains up to 100 recent records. Old completion records expire automatically. If all slots contain unfinished transfers, finish one or explicitly discard an unwanted partial to free a slot.
 
 </details>
 
