@@ -11,7 +11,7 @@ dotnet publish Desktop -c Release -r win-x64 --self-contained true -p:RuntimeFra
 test -s "$stage/TransferRelay.exe"
 test "$(find "$stage" -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
 mkdir -p "$stage/Documentation/assets/branding"
-cp README.md CHANGELOG.md LICENSE "$stage/Documentation/"
+cp README.md CHANGELOG.md SECURITY.md LICENSE "$stage/Documentation/"
 cp -r docs licenses "$stage/Documentation/"
 cp -r assets/screenshots "$stage/Documentation/assets/"
 cp assets/branding/{master,dark,download-windows}.svg "$stage/Documentation/assets/branding/"

@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a simpler way to transfer files.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Explain what gets in your way today. Leave out private files and pairing information.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would make it easier?
+      description: Describe the smallest change that would help.
+    validations:
+      required: true

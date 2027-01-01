@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
  dst=Path(tmp)/'out';dst.mkdir()
  source=Path(tmp)/'Sample.bin';source.write_bytes(os.urandom(20*1048576+7))
  client=pw.request.new_context()
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-proxy-server'])
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH', '/usr/bin/chromium'),args=['--no-proxy-server'])
  p=b.new_page(viewport={'width':375,'height':812},has_touch=True)
  p.set_default_timeout(60000)
  p.on('pageerror',lambda e:print(e,flush=True))

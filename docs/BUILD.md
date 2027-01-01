@@ -40,3 +40,10 @@ bash release.sh
 The smoke test uses port 18790 and isolated preferences under dist/preview. Browser tests use 18787 and 18788. The download test reads just the last four bytes of a sparse file spanning more than 51 GiB.
 
 Before publishing, extract the ZIP on clean Windows x64. Confirm the app reports 1.1.1, then run the existing manual checks above. Use **Send to phone** with an empty file, a video and a Unicode filename. Check the list after changing the selection. Scan in iOS Safari and Android Chrome. Confirm only selected files appear, save each file, compare sizes and SHA-256 with the originals, then interrupt a download and check the browser's retry behavior. Stop while downloading and confirm the old link fails after restarting. Verify the source files can be edited after stopping. Switch back to Receive and upload from each phone.
+
+## Repository checks
+
+- Windows CI builds the standalone application with locked dependencies, runs the console suite and checks that the main window opens.
+- Linux CI runs both browser suites with Playwright and the runner’s Chrome installation. To use another local Chromium executable, set `CHROMIUM_PATH` to its absolute path.
+- The published download check compares the README button, quick-start and checksum links with GitHub’s latest stable release. It downloads the Windows archive and checksum file, checks the hash and inspects the ZIP without running it. To check a downloaded pair locally, run `python scripts/check_release.py dist/1.1.1 v1.1.1` from the repository root with Python 3.11 or newer. Update both arguments when checking a newer release.
+- Before publishing a new version, update the README links and version references together. Build the portable archive from a clean checkout so the bundled documentation includes the current screenshots and security policy. After publication, check the **Verify published download** workflow. It also runs weekly.

@@ -1,0 +1,35 @@
+name: Verify published download
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * 1'
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event_name == 'release' && 'main' || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check latest stable ZIP and README links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=Aronno01/TransferRelay
+          tag=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+          dir=$(mktemp -d)
+          gh release download "$tag" --repo "$repo" --dir "$dir" \
+            --pattern '*-win-x64.zip' --pattern SHA256SUMS.txt
+          python scripts/check_release.py "$dir" "$tag"

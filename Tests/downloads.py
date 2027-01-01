@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
         file = root/f'{i}.txt'
         file.write_text(str(i))
         paths.append(file)
-    browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-proxy-server'])
+    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH', '/usr/bin/chromium'), args=['--no-proxy-server'])
     page = browser.new_page(viewport={'width': 320, 'height': 640}, has_touch=True)
     errors = []
     page.on('pageerror', lambda e: errors.append(e))

@@ -113,7 +113,7 @@ Stop receiving. For a damaged partial, choose **Discard partial** on that row an
 
 ## Project resources
 
-[Build and test](docs/BUILD.md) · [Transfer protocol and security](docs/PROTOCOL.md) · [Test results](docs/VERIFICATION.md) · [Changelog](CHANGELOG.md) · [Third-party notices](licenses/NOTICE.txt) · [Report an issue](https://github.com/Aronno01/TransferRelay/issues)
+[Build and test](docs/BUILD.md) · [Transfer protocol](docs/PROTOCOL.md) · [Security policy](SECURITY.md) · [Test results](docs/VERIFICATION.md) · [Changelog](CHANGELOG.md) · [Third-party notices](licenses/NOTICE.txt) · [Report an issue](https://github.com/Aronno01/TransferRelay/issues/new/choose)
 
 
 ## License

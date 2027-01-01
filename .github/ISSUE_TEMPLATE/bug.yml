@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible problem with TransferRelay.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, follow the [security policy](https://github.com/Aronno01/TransferRelay/security/policy).
+        This report is public. Remove pairing links, QR codes, network addresses and personal file details.
+  - type: input
+    id: environment
+    attributes:
+      label: App version, Windows version and phone browser
+      placeholder: TransferRelay 1.1.1, Windows 11, Android Chrome
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Where did this happen?
+      options:
+        - Phone to PC
+        - PC to phone
+        - Pairing or network
+        - Desktop or setup
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use sample files. Include approximate sizes if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+      description: Include the exact error message with private details removed.
+    validations:
+      required: true

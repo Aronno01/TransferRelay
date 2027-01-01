@@ -5,10 +5,13 @@ static class Recovery
 {
     static readonly byte[] Data = [3, 1, 4, 1, 5];
     static readonly string Hash = Convert.ToHexStringLower(SHA256.HashData(Data));
+
     static Source FileSpec(string name) => new(name, Data.Length, Hash);
+
     static void Require(bool condition)
     {
-        if (!condition) throw new Exception("Recovery assertion failed");
+        if (!condition)
+            throw new Exception("Recovery assertion failed");
     }
 
     static async Task Deliver(Store store, Source source)
@@ -29,7 +32,10 @@ static class Recovery
             {
                 var file = FileSpec($"{i}.bin");
                 await Deliver(db, file);
-                File.Move(Path.Combine(root, file.Name), Path.Combine(organized.FullName, file.Name));
+                File.Move(
+                    Path.Combine(root, file.Name),
+                    Path.Combine(organized.FullName, file.Name)
+                );
             }
         }
         using var reopened = new Store(root);
@@ -57,7 +63,11 @@ static class Recovery
             await Deliver(reopened, source);
             Require(File.ReadAllBytes(Path.Combine(root, source.Name)).SequenceEqual(Data));
             if (length > 0)
-                Require(Directory.GetFiles(work, id + "*.orphan").Any(p => File.ReadAllBytes(p).SequenceEqual(Data)));
+                Require(
+                    Directory
+                        .GetFiles(work, id + "*.orphan")
+                        .Any(p => File.ReadAllBytes(p).SequenceEqual(Data))
+                );
         }
     }
 
@@ -83,7 +93,11 @@ static class Recovery
         File.WriteAllText(manifest, "{");
         using var damaged = new Store(root);
         Require(damaged.Skipped == 1);
-        try { damaged.Start(pending); throw new Exception("Unreadable manifest overwritten"); }
+        try
+        {
+            damaged.Start(pending);
+            throw new Exception("Unreadable manifest overwritten");
+        }
         catch (Fault e) when (e.Code == 409) { }
         Require(File.ReadAllText(manifest) == "{");
         Require(File.ReadAllBytes(Path.Combine(work, id + ".part")).SequenceEqual(Data));
@@ -94,10 +108,23 @@ static class Recovery
         string[] names = ["র\u200D্যাব.txt", "ক্\u200Cষ.txt", "family-👩‍👩‍👧.jpg"];
         using (var db = new Store(root))
         {
-            foreach (var name in names) await Deliver(db, FileSpec(name));
-            foreach (var name in new[] { "bad\u202Egnp.exe", "bad\u200Bname", "bad\u2066name", "bad\tname" })
+            foreach (var name in names)
+                await Deliver(db, FileSpec(name));
+            foreach (
+                var name in new[]
+                {
+                    "bad\u202Egnp.exe",
+                    "bad\u200Bname",
+                    "bad\u2066name",
+                    "bad\tname",
+                }
+            )
             {
-                try { db.Start(FileSpec(name)); throw new Exception("Unsafe name accepted"); }
+                try
+                {
+                    db.Start(FileSpec(name));
+                    throw new Exception("Unsafe name accepted");
+                }
                 catch (Fault e) when (e.Code == 400) { }
             }
         }
@@ -120,7 +147,11 @@ static class Recovery
         await Deliver(db, source);
         var receipt = db.Start(source);
         File.Move(path, path + ".again");
-        try { await db.Finish(receipt.Id, default); throw new Exception("Missing file verified"); }
+        try
+        {
+            await db.Finish(receipt.Id, default);
+            throw new Exception("Missing file verified");
+        }
         catch (Fault e) when (e.Code == 409) { }
         Require(db.Get(receipt.Id).State != "Completed");
         await Deliver(db, source);
@@ -131,13 +162,34 @@ static class Recovery
     public static async Task Run()
     {
         var failures = new List<Exception>();
-        foreach (var test in new Func<string, Task>[] { MovedBatch, MissingManifest, ProtectRecoveryData, UnicodeNames, MovedLive })
+        foreach (
+            var test in new Func<string, Task>[]
+            {
+                MovedBatch,
+                MissingManifest,
+                ProtectRecoveryData,
+                UnicodeNames,
+                MovedLive,
+            }
+        )
         {
             var root = Directory.CreateTempSubdirectory();
-            try { await test(root.FullName); Console.WriteLine($"{test.Method.Name} passed"); }
-            catch (Exception e) { Console.WriteLine($"{test.Method.Name} FAILED: {e.Message}"); failures.Add(e); }
-            finally { root.Delete(true); }
+            try
+            {
+                await test(root.FullName);
+                Console.WriteLine($"{test.Method.Name} passed");
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"{test.Method.Name} FAILED: {e.Message}");
+                failures.Add(e);
+            }
+            finally
+            {
+                root.Delete(true);
+            }
         }
-        if (failures.Count > 0) throw new AggregateException(failures);
+        if (failures.Count > 0)
+            throw new AggregateException(failures);
     }
 }
