@@ -1,29 +1,39 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>TransferRelay · Social preview</title>
+<title>TransferRelay · Send files both ways</title>
 <style>
 @font-face{font-family:DM;src:url(../../Desktop/Assets/DM.ttf)}
 *{box-sizing:border-box}
-body{margin:0;font-family:DM,sans-serif;background:#fffdf9;color:#203b46}
-main{width:1280px;height:640px;position:relative;overflow:hidden}
-header{display:flex;align-items:center;gap:13px;font-size:34px;font-weight:bold;letter-spacing:-1.6px;position:absolute;top:64px;left:66px}
-header img{width:60px}
-h1{position:absolute;top:178px;left:68px;margin:0;letter-spacing:-5px;font-size:87px;line-height:1.01}
+body{margin:0;font-family:DM,sans-serif;color:#203b46}
+main{width:1280px;height:640px;position:relative;overflow:hidden;background:linear-gradient(115deg,#fffdf9 15%,#f8f0e6 58%,#ebe0d5)}
+main:not(:has(:target))::before{content:"";position:absolute;inset:0 0 0 317px;background:linear-gradient(110deg,#fff3e2,#ebdece 40%,#d6c7b9 80%,#cfc2b6) top/100% 50% no-repeat,linear-gradient(110deg,#f4e9dc,#e3d4c5 70%,#dfd1c4) bottom/100% 50% no-repeat;mask-image:linear-gradient(90deg,transparent 4%,black 11%)}
+header{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:bold;letter-spacing:-1.6px;position:absolute;top:71px;left:63px}
+header img{width:57px}
+h1{position:absolute;top:218px;left:67px;margin:0;letter-spacing:-4px;font-size:72px;line-height:1.02}
 em{font-style:normal;color:#28796e}
-p{position:absolute;left:72px;bottom:74px;line-height:1.35;margin:0;font-size:28px;letter-spacing:-.8px;color:#405963}
-/* Keep the wordmark, copy and UI independent from the device artwork. */
-.devices{width:1280px;position:absolute;inset:0}
-.paper{position:absolute;inset:0;background:linear-gradient(90deg,#fffdf9 0 374px,transparent 445px);clip-path:polygon(0 0,455px 0,455px 440px,379px 568px,368px 100%,0 100%)}
-.pc{position:absolute;left:552px;top:115px;width:447px;height:265px;border-radius:10px;object-fit:cover;object-position:top;box-shadow:0 5px 16px #11305825}
-.phone{position:absolute;left:1045px;top:207px;width:170px;height:336px;object-fit:cover;object-position:top;transform:skewX(.2deg)}
+p{position:absolute;left:71px;top:424px;line-height:1.35;margin:0;font-size:25px;letter-spacing:-.65px;color:#405963}
+figure{position:absolute;margin:0;width:1774px;height:887px;left:317px;top:70px;transform-origin:top left;transform:scale(.562);background:url(../screenshots/overview.png) center/cover;mask-image:linear-gradient(90deg,transparent 4%,black 11%),linear-gradient(0deg,transparent,black 8%,black 94%,transparent);mask-composite:intersect}
+figure img{position:absolute}
+.pc{left:278px;top:103px;width:1042px;height:627px;border-radius:5px}
+.phone{left:1338px;top:265px;width:248px;height:494px}
+main:has(:target){width:1774px;height:887px;border-radius:36px}
+main:has(:target) figure{inset:0;transform:none;mask-image:none}
+main:has(:target) :is(header,h1,p){display:none}
+#receive, #receive:target ~ #share{display:none}
+#receive:target{display:block}
 </style>
 <main>
-<img class="devices" src="devices.png" alt="">
-<div class="paper"></div>
+<figure id="receive">
+<img class="pc" src="../screenshots/receiver-verified.png" alt="Windows verifies Studio.png">
+<img class="phone" src="../screenshots/sender-verified.png" alt="Phone shows verified upload">
+</figure>
+<figure id="share">
+<img class="pc" src="../screenshots/pc-share.png" alt="Two files shared from Windows">
+<img class="phone" src="../screenshots/phone-download.png" alt="Phone browser with download buttons">
+</figure>
 <header><img src="master.svg" alt="">TransferRelay</header>
-<h1>Scan.<br>Send.<br><em>Resume.</em></h1>
-<p>From phone to Windows<br>over your Wi-Fi.</p>
-<img class="pc" alt="TransferRelay receiver on a laptop" src="../screenshots/desktop.png">
-<img class="phone" alt="Verified transfer on an iPhone" src="../screenshots/sender.png">
-</main></html>
+<h1>Send files.<br><em>Both ways.</em></h1>
+<p>Windows, iPhone and Android<br>on the same Wi-Fi.</p>
+</main>
+</html>

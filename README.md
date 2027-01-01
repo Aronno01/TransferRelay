@@ -27,23 +27,22 @@
 
 [Get started](#get-started) · [Phone to PC](#phone-to-pc) · [PC to phone](#pc-to-phone) · [Resume](#if-the-connection-drops) · [FAQs](#common-questions) · [Project resources](#project-resources)
 
-<p align="center">
-  <a href="assets/screenshots/overview.png"><img src="assets/screenshots/overview.png" width="100%" alt="TransferRelay on a laptop and phone showing the same verified file. The example QR code does not pair devices."></a>
-  <br>
-  <sub><a href="assets/screenshots/receiver-verified.png">Desktop receiver</a> &nbsp; · &nbsp; <a href="assets/screenshots/sender-verified.png">Phone sender</a> &nbsp; · &nbsp; <a href="assets/screenshots/batch.png">Batch transfer</a></sub>
-</p>
-
-
 ## Get started
 
 1. [Download the Windows x64 ZIP](https://github.com/Aronno01/TransferRelay/releases/download/v1.1.1/TransferRelay-1.1.1-win-x64.zip), right-click it and select **Extract All**. Open **TransferRelay.exe** in the extracted folder. No installer or separate .NET runtime is required.
 2. Connect both devices to the **same trusted Wi-Fi network**. They need to reach each other, even when there’s no internet access.
-3. Choose a direction below. To switch directions, stop the current session and scan the new QR code.
+3. Choose a direction below. To switch directions, stop the current session and scan the new QR code. Use the code on your PC. The examples below do not pair devices.
 
 > [!IMPORTANT]
 > TransferRelay uses unencrypted HTTP. Anyone with the link can upload while you receive or download the files you share. Keep the link private and stop the session when you finish. The Windows executable is unsigned. Keep Windows security protections enabled.
 
 ## Phone to PC
+
+<p align="center">
+  <a href="assets/screenshots/phone-to-pc.webp"><img src="assets/screenshots/phone-to-pc.webp" width="100%" alt="Studio.png verified on the Windows receiver and the phone after upload."></a>
+  <br>
+  <sub>Full size · <a href="assets/screenshots/receiver-verified.png">Windows receiver</a> · <a href="assets/screenshots/sender-verified.png">Phone upload</a></sub>
+</p>
 
 1. On Windows, click **Choose folder**, confirm you trust the network and click **Start Receiving**.
 2. Scan the QR code with your phone, open the link in your browser and tap **Select files**. Review the list and tap **Send files**.
@@ -51,6 +50,12 @@
 4. When your phone says **All files verified on your PC**, click **Open folder** on Windows, then **Stop Receiving**.
 
 ## PC to phone
+
+<p align="center">
+  <a href="assets/screenshots/pc-to-phone.webp"><img src="assets/screenshots/pc-to-phone.webp" width="100%" alt="Windows shares two selected images and the phone shows a Download button for each."></a>
+  <br>
+  <sub>Full size · <a href="assets/screenshots/pc-share.png">Windows sharing</a> · <a href="assets/screenshots/phone-download.png">Phone downloads</a></sub>
+</p>
 
 1. On Windows, click **Send to phone** and **Choose files**. Review the selection, confirm you trust the network and click **Start Sharing**.
 2. Scan the QR code with your phone. Tap **Download** beside each file you want. Only the files you selected on Windows are available.
