@@ -1,15 +1,19 @@
-# TransferRelay 1.1.0 verification
+# TransferRelay 1.1.1 verification
 
 Tested in a Linux cloud environment with .NET SDK 10.0.405 and Chromium. Tests used synthetic files on the same host. The Windows x64 executable is cross-built with runtime 10.0.16. These checks do not establish physical Wi-Fi performance.
 
 | Check | Observed result |
 | --- | --- |
 | Core regression suite | Passed empty through 128 MiB + 13 bytes, interrupted writes, hash failures, duplicate requests, Unicode collisions, receipt rollover and recovery |
+| Moved files | After moving 100 completed files, restarted and received both a new file and a repeat upload. Also re-sent during an active session, including a move between Start and Finish. Verified the earlier copies stayed intact. |
+| Recovery metadata | Removed the manifest from both an empty and a nonempty partial. The new upload restarted at zero and preserved the unverified bytes. Confirmed that corrupt metadata stays reserved and that an unfinished upload survives receipt retirement. |
+| Filenames | Round-tripped Bengali text with both kinds of joiner and a family emoji through restart. Rejected bidi overrides, zero-width space and tab. Chromium re-sent a moved file with Bengali and emoji in its name. |
+| Large HTTP upload | A local .NET client sent 53,691,285,528 bytes in 12,801 full chunks and a 24-byte trailer. The receiver used sparse storage and verified the entire file. Source and received SHA-256 matched `2c477250e0bde90d5df0379c500b9fa3ba454256d514252fd5fb88a5920cbbb8`. |
 | Phone to PC | Chromium resumed at 8 MiB after a server restart and verified the 20 MiB + 7 byte file. Compared all 125 files of a second batch and tested retry. A 10,000-item selection mounted eight rows. |
 | PC to phone | Chromium downloaded an empty file and a 32 MiB + 19 byte file with a Bengali filename. Names and SHA-256 matched. Checked paging across a 113-file selection and horizontal fit at 320 and 740 CSS pixels. |
 | Download recovery | A separate HTTP client disconnected at byte 3,000,001 and resumed with Range and If-Range. Combined SHA-256 matched. Read a four-byte tail at offset 51 GiB from a sparse file. No full 51 GiB download was performed. |
 | Access | Rejected unauthorized requests, unexpected origins, unknown IDs and uploads in Send mode. Stop interrupted a live stream. Old links and session cookies failed after restart. |
-| Desktop | Avalonia headless navigation and start/stop in both modes passed with synthetic selections. Inspected the 900 × 640 Send view. Native file picker and Windows scaling remain manual checks. |
+| Desktop | Avalonia headless navigation and start/stop in both modes passed with synthetic selections. With fresh preferences the 982 × 724 Receive and 900 × 640 Send screenshots matched the 1.1.0 headless captures pixel for pixel. Native file picker and Windows scaling remain manual checks. |
 
 Before publishing, complete the [manual release checks](BUILD.md) on Windows, iPhone Safari and Android Chrome. The browser controls download progress, resume and completion. TransferRelay does not verify a file after the phone saves it.
 

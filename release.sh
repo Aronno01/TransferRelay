@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 export DOTNET_PROCESSOR_COUNT=3
-out=dist/1.1.0
-name=TransferRelay-1.1.0
+out=dist/1.1.1
+name=TransferRelay-1.1.1
 mkdir -p "$out"
 stage=$(mktemp -d "$out/build-XXXXXX")
 dotnet run --project Tests -c Release

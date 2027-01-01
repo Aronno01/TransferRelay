@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — Receive and recovery fixes
+
+- Moving completed files out of the receiving folder no longer blocks new uploads when the history fills up.
+- You can resend a moved file without restarting the receiver or clearing the record.
+- If the recovery manifest is missing, retrying preserves the unverified partial under a unique .orphan name and starts at byte zero.
+- Bengali and emoji filenames retain their joiners. Unsafe control characters remain blocked.
+
 ## 1.1.0 — Send files both ways
 
 - Choose **Send to phone** to share selected Windows files through a new QR code. Receive remains the default.

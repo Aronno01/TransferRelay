@@ -27,8 +27,9 @@ public sealed class Store:IDisposable
  for(var d=new DirectoryInfo(path);d!=null;d=d.Parent)
  Check(!d.Attributes.HasFlag(FileAttributes.ReparsePoint),"Choose a folder without links",409);
  }
+ // Allow joiners used in Indic text and emoji, keeping bidi and other format controls blocked.
  static bool Valid(string n,int maxLength=220)=>!string.IsNullOrWhiteSpace(n)&&n.Length<=maxLength&&
- !Regex.IsMatch(n,@"[\p{Cc}\p{Cf}<>:""/\\|?*]|[ .]$|^(con|prn|aux|nul|clock\$|conin\$|conout\$|com[0-9¹²³]|lpt[0-9¹²³]) *(\.|$)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant)&&
+ !Regex.IsMatch(n,@"[\p{Cf}-[\u200C\u200D]]|[\p{Cc}<>:""/\\|?*]|[ .]$|^(con|prn|aux|nul|clock\$|conin\$|conout\$|com[0-9¹²³]|lpt[0-9¹²³]) *(\.|$)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant)&&
  !n.StartsWith(".transferrelay",StringComparison.OrdinalIgnoreCase);
  static string Key(Source f)=>Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(f)));
  void Validate(Source f)=>Check(f!=null&&Valid(f.Name)&&f.Size>=0&&Regex.IsMatch(f.Hash??"",@"\A[a-f0-9]{64}\z"),"Check filename, size or digest");
@@ -60,7 +61,7 @@ public sealed class Store:IDisposable
  if(len!=s.File.Size)len-=len%Chunk;
  using var stream=File.OpenWrite(part);stream.SetLength(len);
  s=s with{Offset=len,State=s.State=="Checksum failed"?"Checksum failed":"Interrupted",Saved=null};
- }else if(s.Saved==null||!File.Exists(Path.Combine(root,s.Saved))){
+ }else if(s.Saved==null||Absent(Path.Combine(root,s.Saved))){
  s=s with{State="Missing file"};
  }else{
  Check(s.Offset==s.File.Size);
@@ -86,26 +87,49 @@ public sealed class Store:IDisposable
  Space(OperatingSystem.IsLinux()?Math.Min(remaining,Chunk):remaining);
  }
  public Status Get(string id)=>items.TryGetValue(id??"",out var s)?s:throw new Fault(404,"Select the original again");
+ // Never interpret access errors or an unavailable drive as a removed file.
+ static bool Absent(string path){
+ try{File.GetAttributes(path);return false;}
+ catch(FileNotFoundException){return true;}
+ }
+ bool MissingReceipt(Status s)=>s.Saved!=null && (s.State is "Completed" or "Check file") &&
+     Absent(Path.Combine(root,s.Saved));
+
+ Status Begin(string id,Source f){
+ var part=PathFor(id,".part");
+ if(!Absent(part)){
+ // Without a manifest no offset is trustworthy. Keep the original bytes
+ // out of the active namespace and never overwrite an earlier orphan.
+ File.Move(part,PathFor(id,"."+Guid.NewGuid().ToString("N")+".orphan"));
+ }
+ File.Open(part,FileMode.CreateNew).Dispose();
+ var ready=Save(new(id,f,0,"Ready"));
+ receipts.Remove(id);
+ return ready;
+ }
  public Status Start(Source f){
  Validate(f);string id=Key(f);
  if(items.TryGetValue(id,out var s)){
- Check(s.State!="Missing file","Stop receiving and clear the missing record on the PC.",409);
+ if(s.State=="Missing file"||MissingReceipt(s)){
+ CheckStorage(f.Size,0);
+ return Begin(id,f);
+ }
  Check(s.State!="Checksum failed","On the PC, stop receiving and discard the damaged partial. Then retry.",422);
  if(s.Offset<f.Size)CheckStorage(f.Size,s.Offset);
  return s;}
  CheckStorage(f.Size,0);
- Check(!File.Exists(PathFor(id,".json"))&&!File.Exists(PathFor(id,".part")),"Recovery data needs attention. Choose another folder on the PC.",409);
+ Check(Absent(PathFor(id,".json")),"Recovery data needs attention. Choose another folder on the PC.",409);
  // Retire only a receipt. Never delete a partial or the delivered file.
  if(items.Count>=records){
- var oldest=items.Values.Where(x=>x.State=="Completed").MinBy(x=>receipts[x.Id]);
+ var oldest=items.Values.FirstOrDefault(x=>x.State=="Missing file"&&x.Saved!=null)
+     ?? items.Values.Where(x=>x.State=="Completed").MinBy(x=>receipts[x.Id]);
  if(oldest!=null){
- Check(!File.Exists(PathFor(oldest.Id,".part")),"Check recovery data on the PC",409);
+ Check(Absent(PathFor(oldest.Id,".part")),"Check recovery data on the PC",409);
  File.Delete(PathFor(oldest.Id,".json"));items.Remove(oldest.Id);receipts.Remove(oldest.Id);
  Changed(oldest with{State="Removed"});}
  }
  Check(items.Count<records,"Finish or discard a partial on the PC to make room",409);
- File.Open(PathFor(id,".part"),FileMode.CreateNew).Dispose();
- return Save(new(id,f,0,"Ready"));}
+ return Begin(id,f);}
  public async Task<Status> Put(string id,long at,string hash,long? length,Stream input,CancellationToken ct){
  var s=Get(id);
  Check(at>=0&&at<=s.Offset&&at%Chunk==0&&at<s.File.Size,"Refresh transfer offset",409);
@@ -156,6 +180,13 @@ public sealed class Store:IDisposable
  }}
  Check(File.Exists(path),"Check receiving folder",409);
  return Save(s with{State="Completed"});}
+ catch(Exception)when(MissingReceipt(s)){
+ // The user may have moved a previously delivered file between Start and Finish.
+ receipts.Remove(id);
+ items[id]=s with{State="Missing file"};
+ Changed(items[id]);
+ throw new Fault(409,"Saved file moved. Retry to send a new copy.");
+ }
  catch(Fault ex)when(ex.Code==422){
  if(Get(id).State!="Checksum failed")Changed(s with{State="Saved file changed"});
  throw;}

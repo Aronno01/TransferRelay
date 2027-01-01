@@ -82,6 +82,18 @@ with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   p.tap("#send");p.get_by_text("All files verified",exact=False).wait_for()
   assert (dst/"retry.txt").read_bytes()==b"again" and p.inner_text("#choose")=="Send more files"
   print("Sequential batch, retry and send more passed")
+  # Re-send after organizing files while the receiver stays online.
+  def resend(name, data):
+   p.set_input_files("#picker", [{"name":name,"mimeType":"application/octet-stream","buffer":data}])
+   p.tap("#send")
+   p.get_by_text("All files verified",exact=False).wait_for()
+   assert (dst/name).read_bytes()==data
+  joined="র\u200d্যাব-👩‍👩‍👧.bin"
+  resend(joined,b"joined")
+  (dst/joined).rename(dst/"organized.bin")
+  resend(joined,b"joined")
+  assert (dst/"organized.bin").read_bytes()==b"joined"
+  print("Unicode filename and live re-send passed")
  finally:
   b.close()
   if proc.poll()==None:stop()

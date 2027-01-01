@@ -4,7 +4,7 @@
 
 ## Build and test
 
-With .NET SDK 10 (tested SDK 10.0.405), run dotnet run --project Tests. From a clean Linux checkout with zip, unzip and sha256sum run bash release.sh. Outputs are in dist/1.1.0/. Windows users can use the publish command from the workflow. Use a clean output directory for each release. Desktop uses Avalonia and QRCoder. Core owns storage, Server owns Kestrel and embedded web assets. Tests is a console harness.
+With .NET SDK 10 (tested SDK 10.0.405), run dotnet run --project Tests. From a clean Linux checkout with zip, unzip and sha256sum run bash release.sh. Outputs are in dist/1.1.1/. Windows users can use the publish command from the workflow. Use a clean output directory for each release. Desktop uses Avalonia and QRCoder. Core owns storage, Server owns Kestrel and embedded web assets. Tests is a console harness.
 
 For a headless screenshot run dotnet run --project Desktop -p:Preview=true (changes restore graph, restore release before committing). For browser integration run dotnet build Tests then python Tests/browser.py with Python 3.11+, Playwright, /usr/bin/chromium and an isolated private IPv4 adapter. This binds TCP 18787 temporarily. The script measures resume elapsed time including hashing. Run python Tests/benchmark.py after a Release build to collect CPU and peak RSS. Real Wi-Fi benchmarks are still required.
 
@@ -39,4 +39,4 @@ bash release.sh
 
 The smoke test uses port 18790 and isolated preferences under dist/preview. Browser tests use 18787 and 18788. The download test reads just the last four bytes of a sparse file spanning more than 51 GiB.
 
-Before publishing, extract the ZIP on clean Windows x64. Confirm the app reports 1.1.0, then run the existing manual checks above. Use **Send to phone** with an empty file, a video and a Unicode filename. Check the list after changing the selection. Scan in iOS Safari and Android Chrome. Confirm only selected files appear, save each file, compare sizes and SHA-256 with the originals, then interrupt a download and check the browser's retry behavior. Stop while downloading and confirm the old link fails after restarting. Verify the source files can be edited after stopping. Switch back to Receive and upload from each phone.
+Before publishing, extract the ZIP on clean Windows x64. Confirm the app reports 1.1.1, then run the existing manual checks above. Use **Send to phone** with an empty file, a video and a Unicode filename. Check the list after changing the selection. Scan in iOS Safari and Android Chrome. Confirm only selected files appear, save each file, compare sizes and SHA-256 with the originals, then interrupt a download and check the browser's retry behavior. Stop while downloading and confirm the old link fails after restarting. Verify the source files can be edited after stopping. Switch back to Receive and upload from each phone.

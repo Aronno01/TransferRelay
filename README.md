@@ -125,14 +125,14 @@ Check that both devices are on the same network. Guest Wi-Fi can block connectio
 
 TransferRelay keeps the existing file and gives a different file a name such as <code>Video (1).mp4</code>. If the name, size and SHA-256 match a recent transfer, it verifies the existing copy instead. To receive another copy, stop receiving and choose **Clear record** for that file. This keeps the saved file.
 
-The PC retains up to 100 recent records. Old completion records expire automatically. If all slots contain unfinished transfers, finish one or explicitly discard an unwanted partial to free a slot.
+If you moved the saved copy, send the original again to receive a new copy. The PC retains up to 100 recent records. Old completion records expire automatically. If all slots contain unfinished transfers, finish one or explicitly discard an unwanted partial to free a slot.
 
 </details>
 
 <details>
 <summary><strong>What should I do if verification fails?</strong></summary>
 
-Stop receiving. For a damaged partial, choose **Discard partial** on that row and confirm. Start receiving again, scan the new code and select the original. If an already delivered file changed, clear its record instead. If a recovery record cannot be read, preserve the folder and choose another destination.
+Stop receiving. For a damaged partial, choose **Discard partial** on that row and confirm. Start receiving again, scan the new code and select the original. If an already delivered file changed, clear its record instead. If a recovery record is missing, retrying starts at zero and preserves any unverified partial as an `.orphan` file in `.transferrelay-partials`. If a record exists but cannot be read, preserve the folder and choose another destination.
 
 </details>
 

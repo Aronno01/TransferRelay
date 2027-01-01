@@ -78,3 +78,4 @@ try{
  Assert(File.ReadAllBytes(Path.Combine(crowded.FullName,saved)).SequenceEqual(new byte[]{3}));
  Console.WriteLine("Crowded filename fallback and long receipt passed");
 }finally{crowded.Delete(true);}
+await Recovery.Run();
