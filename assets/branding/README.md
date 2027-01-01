@@ -4,4 +4,6 @@ The studies compare an open relay loop, an R with a folded arrow and paired devi
 
 The two pairs of screenshots come from TransferRelay 1.1.1 running in Avalonia headless mode and Chromium at a mobile viewport. The captures use sample files, a demonstration PC name, example paths and an address reserved for documentation. The QR codes encode an informational message. Both transfers were checked against the original bytes.
 
-Serve the project root locally and open `assets/branding/social-preview.html` at 1280 × 640 for the social PNG. For the README device compositions, use the same template at 1774 × 887 with `#receive` or `#share`, capture with a transparent background and export to WebP. The template places the actual app captures over the studio device artwork.
+Serve the project root locally and open `assets/branding/social-preview.html` at 1280 × 640 CSS pixels with a device scale factor of 2 for the 2560 × 1280 social PNG. Use lossless PNG compression to stay under 1 MB. For the README device compositions, use the same template at 1774 × 887 with `#receive` or `#share`, capture with a transparent background and export to WebP. The template places the actual app captures over the studio device artwork.
+
+The social card uses a 2× Avalonia capture on the app’s ivory background and the mobile browser capture in CSS device frames. The display font is a Latin subset of [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) at optical size 48, weights 400–800, under the [SIL Open Font License](../../licenses/OFL.txt).

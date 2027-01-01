@@ -3,17 +3,52 @@
 <meta charset="utf-8">
 <title>TransferRelay · Send files both ways</title>
 <style>
-@font-face{font-family:DM;src:url(../../Desktop/Assets/DM.ttf)}
+/* Social card: 1280 × 640 CSS pixels, rendered at 2x for sharing. */
+@font-face{font-family:Display;src:url(dm-display.ttf);font-weight:400 800}
 *{box-sizing:border-box}
-body{margin:0;font-family:DM,sans-serif;color:#203b46}
-main{width:1280px;height:640px;position:relative;overflow:hidden;background:linear-gradient(115deg,#fffdf9 15%,#f8f0e6 58%,#ebe0d5)}
-main:not(:has(:target))::before{content:"";position:absolute;inset:0 0 0 317px;background:linear-gradient(110deg,#fff3e2,#ebdece 40%,#d6c7b9 80%,#cfc2b6) top/100% 50% no-repeat,linear-gradient(110deg,#f4e9dc,#e3d4c5 70%,#dfd1c4) bottom/100% 50% no-repeat;mask-image:linear-gradient(90deg,transparent 4%,black 11%)}
-header{display:flex;align-items:center;gap:12px;font-size:34px;font-weight:bold;letter-spacing:-1.6px;position:absolute;top:71px;left:63px}
-header img{width:57px}
-h1{position:absolute;top:218px;left:67px;margin:0;letter-spacing:-4px;font-size:72px;line-height:1.02}
-em{font-style:normal;color:#28796e}
-p{position:absolute;left:71px;top:424px;line-height:1.35;margin:0;font-size:25px;letter-spacing:-.65px;color:#405963}
-figure{position:absolute;margin:0;width:1774px;height:887px;left:317px;top:70px;transform-origin:top left;transform:scale(.562);background:url(../screenshots/overview.png) center/cover;mask-image:linear-gradient(90deg,transparent 4%,black 11%),linear-gradient(0deg,transparent,black 8%,black 94%,transparent);mask-composite:intersect}
+body{margin:0;font-family:Display,sans-serif;color:#143a40}
+main{position:relative;overflow:hidden;width:1280px;height:640px;
+ background:radial-gradient(ellipse at 80% 92%,#ccdfd9 0%,transparent 57%),
+ linear-gradient(118deg,#fffefa 6%,#f7f5ed 40%,#d2e3df 80%,#aacabf)}
+.scene{position:absolute;inset:0}
+.scene::before{content:"";position:absolute;inset:-150px;
+ background:linear-gradient(123deg,transparent 49%,#fffdf9a6 49% 57%,transparent 57% 59%,#fffdf958 59% 71%,transparent 71%);
+ filter:blur(14px)}
+.scene::after{content:"";position:absolute;inset:73% 0 0;filter:blur(10px);
+ background:linear-gradient(90deg,transparent 8%,#fffffb75 48%,#f5f7ee95)}
+header{position:absolute;left:56px;top:67px;display:flex;align-items:center;gap:10px;font-weight:680;font-size:36px;letter-spacing:-1.15px}
+header img{width:60px}
+h1{position:absolute;left:60px;top:211px;margin:0;font-weight:700;letter-spacing:-2.3px;font-size:74px;line-height:1.005}
+em{font-style:normal;color:#23786c}
+p{position:absolute;left:64px;top:421px;line-height:1.33;margin:0;font-weight:450;font-size:26px;letter-spacing:-.2px;color:#3d5960}
+.hardware{position:absolute;inset:0}
+.lid,.mobile{position:absolute;background:#101113}
+.lid{left:453px;top:79px;width:708px;height:445px;padding:16px 10px 19px;
+ border-radius:19px 19px 7px 7px;
+ box-shadow:inset 0 0 0 1px #45484a,inset 0 0 0 2px #eceef0,inset 0 0 0 3px #08090b,
+ inset 0 3px 5px #626367,0 12px 25px #132e3320}
+.lid:before{content:"";position:absolute;top:6px;left:50%;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 60% 35%,#6893aa,#102136 32%,#050505 65%);box-shadow:0 0 0 1px #28282a}
+.hardware img{display:block;width:100%;height:100%;border-radius:6px}
+.lid img{background:#fffdf9}
+.base{position:absolute;left:403px;top:520px;width:808px;height:19px;border-radius:2px 2px 24px 24px / 2px 2px 15px 15px;
+ background:linear-gradient(#fafafa 0%,transparent 10% 44%,#0203098a 76%,#15181b 100%),
+ linear-gradient(90deg,#44474b,#d5d7da .4%,#85868b 1%,#afb1b6 2%,#d7d8da 15%,#909196 67%,#d1d2d6 96%,#44474a);
+ box-shadow:0 3px 3px #001c2375,0 8px 16px #001c2338}
+.base:before{content:"";position:absolute;top:0;left:40%;width:20%;height:7px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#65666a,#8b8d91 6%,#9fa0a4 92%,#585a5e);box-shadow:inset 0 -1px 1px #fff9}
+.shadow{position:absolute;left:407px;top:531px;width:816px;height:24px;background:#0b23268c;filter:blur(11px);border-radius:50%}
+.mobile{left:1012px;top:157px;width:207px;height:430px;border-radius:37px;padding:9px;
+ background:linear-gradient(112deg,#a4a4a1,#fcfcfa 10%,#6e6d69 16%,#bdbcb8 45%,#515252 82%,#e2e2de);
+ box-shadow:0 0 0 1px #303236,inset 0 0 0 1px #fffe,0 3px 3px #12212173,0 18px 23px -13px #0f292b91,-9px 10px 28px #0722242b}
+.glass{position:absolute;inset:3px;border-radius:34px;overflow:hidden;border:6px solid #08090b;background:#fffdf9}
+.glass img{height:auto;position:absolute;top:25px;left:0}
+.status{display:flex;justify-content:space-between;padding:9px 16px 0;font:700 10px Arial;color:#141518}
+.status:after{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:60px;height:17px;border-radius:30px;background:radial-gradient(circle at 87% 50%,#17253e 1%,#000 7%)}
+.glass:after{content:"";position:absolute;bottom:5px;left:32%;width:36%;height:3px;border-radius:20px;background:#111}
+.mobile:before,.mobile:after{content:"";position:absolute;top:119px;left:-2px;width:2px;height:31px;background:#545659;border-radius:2px;box-shadow:0 40px #545659}
+.mobile:after{left:auto;right:-2px;top:142px;height:49px;box-shadow:none}
+figure,main:has(:target) :is(.hardware,.scene){display:none}
+main:has(:target) figure{margin:0;position:absolute;background:url(../screenshots/overview.png) center/cover}
+#share:target{display:block}
 figure img{position:absolute}
 .pc{left:278px;top:103px;width:1042px;height:627px;border-radius:5px}
 .phone{left:1338px;top:265px;width:248px;height:494px}
@@ -24,6 +59,20 @@ main:has(:target) :is(header,h1,p){display:none}
 #receive:target{display:block}
 </style>
 <main>
+<div class="scene"></div>
+<div class="hardware">
+  <div class="shadow"></div>
+  <div class="lid"><img src="pc-share-2x.png" alt="Windows shares two files"></div>
+  <div class="base"></div>
+  <div class="mobile"><div class="glass">
+    <div class="status">9:41<svg width="39" height="10" viewBox="0 0 39 10" fill="#151619" aria-hidden="true">
+      <path d="M0 9V6h2v3zm3 0V4h2v5zm3 0V2h2v7zm3 0V0h2v9zM13 3Q18 -1 23 3L18 9Z"/>
+      <rect x="25" y="1.5" width="12" height="7" rx="2" stroke="#333" stroke-width=".7" fill="none"/>
+      <rect x="26" y="2.5" width="10" height="5" rx="1.2"/>
+    </svg></div>
+    <img src="../screenshots/phone-download.png" alt="Phone browser with both downloads">
+  </div></div>
+</div>
 <figure id="receive">
 <img class="pc" src="../screenshots/receiver-verified.png" alt="Windows verifies Studio.png">
 <img class="phone" src="../screenshots/sender-verified.png" alt="Phone shows verified upload">
