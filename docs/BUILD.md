@@ -4,7 +4,7 @@
 
 ## Build and test
 
-With .NET SDK 10 (tested SDK 10.0.100), run dotnet run --project Tests. From a clean Linux checkout with zip, unzip and sha256sum run bash release.sh. Outputs are in dist/1.0.1/. Windows users can use the publish command from the workflow. Use a clean output directory for each release. Desktop uses Avalonia and QRCoder. Core owns storage, Server owns Kestrel and embedded web assets. Tests is a console harness.
+With .NET SDK 10 (tested SDK 10.0.405), run dotnet run --project Tests. From a clean Linux checkout with zip, unzip and sha256sum run bash release.sh. Outputs are in dist/1.1.0/. Windows users can use the publish command from the workflow. Use a clean output directory for each release. Desktop uses Avalonia and QRCoder. Core owns storage, Server owns Kestrel and embedded web assets. Tests is a console harness.
 
 For a headless screenshot run dotnet run --project Desktop -p:Preview=true (changes restore graph, restore release before committing). For browser integration run dotnet build Tests then python Tests/browser.py with Python 3.11+, Playwright, /usr/bin/chromium and an isolated private IPv4 adapter. This binds TCP 18787 temporarily. The script measures resume elapsed time including hashing. Run python Tests/benchmark.py after a Release build to collect CPU and peak RSS. Real Wi-Fi benchmarks are still required.
 
@@ -24,3 +24,19 @@ On clean Windows x64 without .NET, verify checksums, launch and check taskbar, f
 - The sender needs precise browser byte offsets and reads an original before requesting a transfer. Closing the tab loses the pending selection. A retained receipt can prevent repeat uploads, but a file sent again after its receipt expires may create another copy. After 99 numbered alternatives, the receiver chooses a short random suffix.
 - The desktop shows **Waiting for phone** after 12 seconds without a confirmed chunk. Slow links can also trigger this state. Check the phone for errors. Records appear after starting the receiver. **Verified on receipt** describes the previous successful transfer. The PC does not rehash all historical files at startup or automatically clean orphaned recovery files.
 - The release targets Windows x64. There is no ARM64 package or installer.
+
+## Bidirectional checks for 1.1
+
+Run these from the repository root on an isolated Linux test machine with a private IPv4 address, Playwright and Chromium. Use a sparse-capable temporary filesystem. Run the Windows publish last to restore the release lockfile graph.
+
+```sh
+dotnet run --project Desktop -p:Preview=true -- --smoke
+dotnet build Tests
+python Tests/browser.py
+python Tests/downloads.py
+bash release.sh
+```
+
+The smoke test uses port 18790 and isolated preferences under dist/preview. Browser tests use 18787 and 18788. The download test reads just the last four bytes of a sparse file spanning more than 51 GiB.
+
+Before publishing, extract the ZIP on clean Windows x64. Confirm the app reports 1.1.0, then run the existing manual checks above. Use **Send to phone** with an empty file, a video and a Unicode filename. Check the list after changing the selection. Scan in iOS Safari and Android Chrome. Confirm only selected files appear, save each file, compare sizes and SHA-256 with the originals, then interrupt a download and check the browser's retry behavior. Stop while downloading and confirm the old link fails after restarting. Verify the source files can be edited after stopping. Switch back to Receive and upload from each phone.

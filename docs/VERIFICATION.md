@@ -1,4 +1,19 @@
-# TransferRelay 1.0.1 verification
+# TransferRelay 1.1.0 verification
+
+Tested in a Linux cloud environment with .NET SDK 10.0.405 and Chromium. Tests used synthetic files on the same host. The Windows x64 executable is cross-built with runtime 10.0.16. These checks do not establish physical Wi-Fi performance.
+
+| Check | Observed result |
+| --- | --- |
+| Core regression suite | Passed empty through 128 MiB + 13 bytes, interrupted writes, hash failures, duplicate requests, Unicode collisions, receipt rollover and recovery |
+| Phone to PC | Chromium resumed at 8 MiB after a server restart and verified the 20 MiB + 7 byte file. Compared all 125 files of a second batch and tested retry. A 10,000-item selection mounted eight rows. |
+| PC to phone | Chromium downloaded an empty file and a 32 MiB + 19 byte file with a Bengali filename. Names and SHA-256 matched. Checked paging across a 113-file selection and horizontal fit at 320 and 740 CSS pixels. |
+| Download recovery | A separate HTTP client disconnected at byte 3,000,001 and resumed with Range and If-Range. Combined SHA-256 matched. Read a four-byte tail at offset 51 GiB from a sparse file. No full 51 GiB download was performed. |
+| Access | Rejected unauthorized requests, unexpected origins, unknown IDs and uploads in Send mode. Stop interrupted a live stream. Old links and session cookies failed after restart. |
+| Desktop | Avalonia headless navigation and start/stop in both modes passed with synthetic selections. Inspected the 900 × 640 Send view. Native file picker and Windows scaling remain manual checks. |
+
+Before publishing, complete the [manual release checks](BUILD.md) on Windows, iPhone Safari and Android Chrome. The browser controls download progress, resume and completion. TransferRelay does not verify a file after the phone saves it.
+
+# Historical verification for 1.0.1
 
 Version 1.0.1 retains the 0.3.0 transfer logic. Browser and large-file measurements below were taken on 0.3.0. The release build reruns the console regression suite and checks archive integrity.
 

@@ -1,6 +1,6 @@
-# Receiver protocol v1
+# TransferRelay 1.1 protocol
 
-Kestrel listens on one selected RFC1918 IPv4 address and TCP port. Use the QR URL with the session secret in its fragment. The public GET allowlist serves only the page, logo, stylesheet, font and two scripts. JavaScript removes the fragment and passes Authorization: Bearer <64 uppercase hex characters> on every operation. Use same-origin requests. No cookies. All operations use POST.
+Kestrel listens on one selected RFC1918 IPv4 address and TCP port. Use the QR URL with the session secret in its fragment. The public GET allowlist serves only the page, logo, stylesheet, font and two scripts. JavaScript removes the fragment and passes Authorization: Bearer <64 uppercase hex characters> on every operation. Use same-origin requests. In Receive mode there are no cookies and all file operations use POST.
 
 * /pair takes an empty body and returns {receiver:string,chunk:4194304}.
 * /start takes application/json with Content-Length 1–4096 and {name:string,size:integer,hash:string}. Hash is the lowercase SHA-256 hex of the whole file. Repeat to query current committed state after any lost response.
@@ -12,8 +12,17 @@ Plain text failures use 400 invalid input, 401 rescan, 403 network or origin, 40
 
 ## Trust boundary
 
-Use a local NTFS folder under your exclusive control. Keep the hidden working directory intact. No protection against local attackers swapping files, hard links, malicious mounts or hostile LAN peers. HTTP exposes the files and reusable token to interception and modification. Anyone with the link can upload and consume disk space. Clipboard history or sync can retain copied links. Stop to revoke. No automatic firewall or router changes, telemetry or remote dependencies. Treat received content as untrusted. No malware scan, signing or automatic opening.
+Use a local NTFS folder under your exclusive control. Keep the hidden working directory intact. No protection against local attackers swapping files, hard links, malicious mounts or hostile LAN peers. HTTP exposes the files and reusable token to interception and modification. Anyone with a Receive link can upload and consume disk space. Anyone with a Send link can download every selected file. Clipboard history or sync can retain copied links. Stop to revoke. No automatic firewall or router changes, telemetry or remote dependencies. Treat received content as untrusted. No malware scan, signing or automatic opening.
 
 ## Recovery
 
 Core persists flushed data before replacing a flushed JSON sidecar in the same directory. A restart truncates excess bytes and rounds short files down to a chunk boundary. An intended target is recorded before rename. If the move succeeded but the receipt was interrupted, finish rechecks that target. Unconfirmed disk corruption is detected by final SHA-256. An incompatible partial needs manual discard. Filesystem power-loss guarantees depend on the drive. Missing data, malformed metadata and orphan files can require manual recovery. Back up the entire directory before repair.
+
+## Send mode
+
+Each session is either Send or Receive. In Send mode the PC holds read-only handles to the regular local files chosen in the Windows picker. Network paths and reparse points are rejected. Only names, sizes and random identifiers are listed. Paths are never taken from a browser. Close editors before sharing. A session consumes one OS handle per selected file until stopped. No temporary copy or pre-hashing pass is required.
+
+- `POST /pair` with the same bearer header returns `{receiver:string,downloads:[{name:string,size:integer,url:string}]}`. It sets an independent random 256-bit session cookie named RelayDownload, scoped to /download/ with HttpOnly and SameSite=Strict. Cookies must be enabled. No pairing credential appears in a download URL. Upload calls are forbidden (403).
+- `GET` or `HEAD /download/{32 uppercase hex characters}` requires the cookie, the selected host and a private client. A supplied Origin must match. A valid response uses application/octet-stream, attachment disposition, no-store and an opaque ETag. A single byte range with optional If-Range supports 206 responses. An unsatisfiable range returns 416. The server rejects missing credentials (401), unknown identifiers (404) and more than four concurrent file responses (429).
+- Stop Sharing cancels active streams, closes the files and invalidates credentials and identifiers. Re-pair after restarting. Already delivered bytes and cached listings on an open page cannot be recalled.
+- HTTP does not protect confidentiality or integrity. Cookies are not isolated by TCP port. Avoid other untrusted services on the same host. Browser download managers choose the saved name and whether to retry. Delivery to phone storage is not independently verified. Compare hashes manually when needed.

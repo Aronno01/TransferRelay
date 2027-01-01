@@ -20,6 +20,10 @@ async function pair(){
  const data=await api('pair');
  chunk=data.chunk;
  peer.textContent='Connected to '+data.receiver;
+ document.querySelector('aside').hidden=false;
+ if(data.downloads){showDownloads(data.downloads);return}
+ document.querySelector('h1').textContent='Send to your PC';
+ choose.hidden=false;
  choose.disabled=false;
  }catch{peer.textContent='Check Wi-Fi and scan the current PC code again.'}
 }
@@ -163,3 +167,36 @@ send.onclick=async()=>{
   send.textContent='Retry';
  }
 };
+
+function showDownloads(items){
+ document.querySelector('h1').textContent='Save to your phone';
+ const note=document.querySelector('aside');
+ note.querySelector('strong').textContent='Keep sharing open on your PC.';
+ note.querySelector('p').textContent='Tap Download for each file. Check progress in your browser’s Downloads. On iPhone, look in Files → Downloads.';
+ function draw(){
+  queue.replaceChildren();
+  const start=page*pageSize;
+  for(const item of items.slice(start,start+pageSize)){
+   const row=document.createElement('article');
+   const details=document.createElement('div');
+   const bytes=document.createElement('small');
+   const link=document.createElement('a');
+   details.textContent=item.name;
+   bytes.textContent=size(item.size);
+   details.append(bytes);
+   link.href=item.url;
+   link.download=item.name;
+   link.textContent='Download';
+   link.setAttribute('aria-label','Download '+item.name);
+   row.append(details,link);
+   queue.append(row);
+  }
+  pager.hidden=items.length<=pageSize;
+  back.disabled=page===0;
+  forward.disabled=start+pageSize>=items.length;
+  document.getElementById('range').textContent=(start+1)+'–'+Math.min(start+pageSize,items.length)+' of '+items.length;
+ }
+ back.onclick=()=>{page--;draw()};
+ forward.onclick=()=>{page++;draw()};
+ draw();
+}

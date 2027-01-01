@@ -2,6 +2,7 @@ using TransferRelay.Core;
 using System.Security.Cryptography;
 using System.Diagnostics;
 if(args.FirstOrDefault()=="--large"){await Large.Run();return;}
+if(args.FirstOrDefault()=="--share"){await Host.Share(args[1..]);return;}
 if(args.Length>0){await Host.Run(args[0]);return;}
 var folder=Directory.CreateTempSubdirectory().FullName;
 var watch=Stopwatch.StartNew();

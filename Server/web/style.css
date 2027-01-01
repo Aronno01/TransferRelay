@@ -19,3 +19,6 @@ aside{margin-top:32px;padding:20px;border-radius:14px;background:#f3f1eb;font-si
 #warning:not(:empty){color:#924311;margin-top:14px}button:focus-visible{outline:3px solid #247366;outline-offset:3px}#info.done{font-weight:bold}
 [hidden]{display:none!important}
 nav{display:flex;justify-content:space-between;align-items:center}nav button{width:48px;font-size:24px}#summary{margin-top:14px}#info{margin-bottom:10px}
+article a{display:grid;place-items:center;min-height:48px;padding:0 16px;background:var(--ink);border-radius:12px;color:white;text-decoration:none}
+article a:focus-visible{outline:3px solid #247366;outline-offset:3px}
+#peer{overflow-wrap:anywhere}

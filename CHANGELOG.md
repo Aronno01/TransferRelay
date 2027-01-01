@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — Send files both ways
+
+- Choose **Send to phone** to share selected Windows files through a new QR code. Receive remains the default.
+- Download individual files with the phone browser. A running session supports byte ranges, including offsets beyond 50 GiB.
+- Stop Sharing revokes access. Start a separate session to change direction or share other files.
+- Windows verifies uploads as before. Download completion and resume depend on the browser.
+
 ## 1.0.1 — Simpler Windows download
 
 Bundle the runtime and application libraries in TransferRelay.exe. Group guides and licenses under Documentation. Reject packages with extra top-level files. File transfer behavior is unchanged.
